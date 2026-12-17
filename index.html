@@ -1,511 +1,496 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理世界杯 · 少年冠军之路</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081421;color:#eaf4ff;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;transition:.18s;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #ffcf55;outline-offset:3px}
+button:disabled{cursor:default}
+.app{max-width:1000px;margin:auto;padding:18px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.logo{background:#c4fc53;color:#102416;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;font-size:25px;transform:rotate(-7deg)}
+small,.muted{color:#94acc3;font-size:12px}
+.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:3px}
+.pill{background:#172c40;border:1px solid #294158;padding:9px 13px;border-radius:12px;font-size:13px;font-weight:700}
+nav{display:flex;gap:5px;padding:5px;background:#102337;border:1px solid #21394f;border-radius:15px;margin-bottom:18px}
+nav button{flex:1;background:transparent;color:#96aec5;padding:12px 4px;border-radius:10px;font-weight:700;font-size:14px}
+nav .active{background:#c4fc53;color:#102416}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#124835,#0b302d);min-height:245px;border:1px solid #2b6250}
+.heroArt{position:absolute;right:0;top:0;width:55%;height:100%}
+.heroText{position:relative;padding:27px;width:63%;z-index:1}
+.kicker{font-size:11px;color:#baf95d;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.17;margin:10px 0;font-weight:950;letter-spacing:-1px}
+h2{font-size:20px;margin:23px 0 13px}
+h3{font-size:17px;margin:8px 0}
+p{line-height:1.75;margin:8px 0}
+.hero p{font-size:14px;color:#c1dcd0;max-width:335px}
+.primary{background:#c4fc53;color:#102416;padding:13px 23px;border-radius:12px;font-weight:900;box-shadow:0 4px 0 #78a632}
+.primary:hover{background:#dbff91}
+.secondary{background:#203951;border:1px solid #36536b;border-radius:12px;padding:12px 18px;font-weight:700}
+.hero .primary{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.stat,.panel{border:1px solid #233d54;background:#102337;border-radius:17px;padding:17px}
+.stat b{font-size:25px;display:block;margin:3px 0;color:#f2f8ff;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:#9db3c8}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chapter{text-align:left;padding:18px;background:#11263a;border:1px solid #28445b;border-radius:18px;position:relative;overflow:hidden}
+.chapter:hover{border-color:var(--accent);transform:translateY(-3px)}
+.chapter .icon{font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.number{font-weight:900;font-size:27px;color:#38536a;font-style:italic}
+.chapter h3{font-size:18px;margin:13px 0 4px}
+.chapter p{font-size:12px;color:#99b1c7;margin:0 0 14px;line-height:1.5}
+.bar{height:6px;border-radius:5px;background:#263e52;overflow:hidden;margin:11px 0}
+.bar i{display:block;height:100%;background:var(--accent,#c4fc53);border-radius:5px;transition:width .4s}
+.star{color:#ffd466;letter-spacing:2px}
+.note{font-size:13px;color:#a9c0d6;line-height:1.8;margin-top:16px}
+.tag{font-size:12px;color:#c4fc53;background:#203c35;border-radius:7px;padding:5px 9px;display:inline-block}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tabs button{background:#172e43;border:1px solid #2a465e;border-radius:10px;padding:10px 12px;font-size:13px}
+.tabs .sel{background:#c4fc53;color:#102416;font-weight:800}
+.lesson{background:#11263a;border:1px solid #29445b;border-radius:17px;padding:18px;margin:12px 0}
+.lesson h3{margin:0 0 12px;color:#eaf4ff}
+.lesson ul{padding-left:21px;margin:10px 0}
+.lesson li{color:#d0e0ef;line-height:1.85;margin:5px 0}
+.formula{background:#0a1b2c;border-left:3px solid #c4fc53;padding:12px 14px;color:#d4fb90;font-weight:700;line-height:1.75;border-radius:0 10px 10px 0;margin:10px 0;white-space:pre-line}
+.trap{background:#392f26;color:#ffdc9c;border-radius:10px;padding:12px 14px;line-height:1.7;font-size:14px;margin-top:12px}
+.quiz{max-width:760px;margin:auto}
+.question{font-size:20px;line-height:1.65;font-weight:800;margin:15px 0 18px}
+.option{display:flex;text-align:left;align-items:center;gap:12px;width:100%;padding:14px;background:#172e44;border:1px solid #304c64;border-radius:13px;margin:10px 0;line-height:1.5}
+.option:hover:not(:disabled){border-color:#c4fc53;background:#203e48}
+.letter{width:31px;height:31px;border-radius:9px;background:#2a465f;display:grid;place-items:center;font-weight:800;flex:none}
+.option.right{background:#153e32;border-color:#8cdb65}
+.option.wrong{background:#462c36;border-color:#f27e88}
+.feedback{background:#0b1b2b;border-radius:13px;padding:16px;margin-top:16px;line-height:1.8}
+.good{color:#bff965}.bad{color:#ff99a4}
+.pitch{position:relative;border-radius:18px;overflow:hidden;margin:14px 0;background:#19523c;aspect-ratio:620/335}
+.pitch svg{display:block;width:100%;height:100%}
+.target{position:absolute;z-index:4;width:12%;height:21%;border-radius:50%;background:#c4fc5322;border:2px dashed #d7ff85;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;transform:translate(-50%,-50%);text-shadow:0 2px 4px #000}
+.target:hover{background:#c4fc5377}
+.target:active{transform:translate(-50%,-50%) scale(.9)}
+#ball{position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);font-size:clamp(25px,6vw,45px);z-index:5;pointer-events:none;filter:drop-shadow(0 5px 3px #0005)}
+#keeper{position:absolute;left:50%;top:43%;width:13%;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+#result{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:clamp(25px,6vw,50px);font-weight:1000;color:#d5ff77;white-space:nowrap;text-shadow:0 3px 12px #000;z-index:7}
+.center{text-align:center}
+.big{font-size:64px;margin:14px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;border-radius:15px;background:#142b40;padding:16px;border:1px solid #29445b}
+.badge.locked{filter:grayscale(1);opacity:.55}
+.badge div{font-size:34px}
+.badge b{display:block;margin:8px 0}
+details{padding:14px 0;border-bottom:1px solid #29445b}
+summary{cursor:pointer;font-weight:700;line-height:1.6}
+details p{font-size:14px;color:#bed1e3}
+footer{font-size:11px;color:#7892aa;text-align:center;margin-top:26px;line-height:1.8}
+.link{background:none;color:#b8dcf8;padding:6px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+td,th{padding:10px 5px;border-bottom:1px solid #30485f;text-align:left}
+th{color:#c4fc53}
+@media(max-width:650px){
+.app{padding:12px 11px 30px}.brand{font-size:16px}.brand small{font-size:10px}
+.grid{grid-template-columns:repeat(2,1fr);gap:9px}.chapter{padding:14px}
+.heroText{padding:21px 16px;width:75%}.heroArt{width:63%;right:-12%;opacity:.7}
+.hero p{font-size:13px}.stat{padding:12px 8px}.stat b{font-size:20px}.stat span{font-size:11px}
+.stats{gap:6px}.panel{padding:15px}.badges{grid-template-columns:repeat(2,1fr)}
+nav button{font-size:13px}.question{font-size:18px}.chapter h3{font-size:16px}
+.number{font-size:22px}.pill{padding:8px;font-size:12px}
+}
+@media print{body{background:white;color:#111}header,nav,footer,.tabs,.primary,.secondary,.link{display:none}.lesson,.panel{break-inside:avoid;background:white;color:#111;border-color:#aaa}.lesson h3,.lesson li,.formula,.trap,th,.muted,.note{color:#111;background:white}.app{max-width:none}}
+</style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="zh-CN"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</p>
-<p class="p1">&lt;title&gt;物理世界杯 · 少年冠军之路&lt;/title&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1">*{box-sizing:border-box}</p>
-<p class="p1">body{margin:0;background:#081421;color:#eaf4ff;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}</p>
-<p class="p1">button{font:inherit;cursor:pointer;border:0;color:inherit;transition:.18s;touch-action:manipulation}</p>
-<p class="p1">button:active{transform:scale(.97)}</p>
-<p class="p1">button:focus-visible{outline:3px solid #ffcf55;outline-offset:3px}</p>
-<p class="p1">button:disabled{cursor:default}</p>
-<p class="p1">.app{max-width:1000px;margin:auto;padding:18px 18px 40px}</p>
-<p class="p1">header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}</p>
-<p class="p1">.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}</p>
-<p class="p1">.logo{background:#c4fc53;color:#102416;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;font-size:25px;transform:rotate(-7deg)}</p>
-<p class="p1">small,.muted{color:#94acc3;font-size:12px}</p>
-<p class="p1">.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:3px}</p>
-<p class="p1">.pill{background:#172c40;border:1px solid #294158;padding:9px 13px;border-radius:12px;font-size:13px;font-weight:700}</p>
-<p class="p1">nav{display:flex;gap:5px;padding:5px;background:#102337;border:1px solid #21394f;border-radius:15px;margin-bottom:18px}</p>
-<p class="p1">nav button{flex:1;background:transparent;color:#96aec5;padding:12px 4px;border-radius:10px;font-weight:700;font-size:14px}</p>
-<p class="p1">nav .active{background:#c4fc53;color:#102416}</p>
-<p class="p1">.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#124835,#0b302d);min-height:245px;border:1px solid #2b6250}</p>
-<p class="p1">.heroArt{position:absolute;right:0;top:0;width:55%;height:100%}</p>
-<p class="p1">.heroText{position:relative;padding:27px;width:63%;z-index:1}</p>
-<p class="p1">.kicker{font-size:11px;color:#baf95d;letter-spacing:2px;font-weight:800}</p>
-<p class="p1">h1{font-size:clamp(28px,5vw,44px);line-height:1.17;margin:10px 0;font-weight:950;letter-spacing:-1px}</p>
-<p class="p1">h2{font-size:20px;margin:23px 0 13px}</p>
-<p class="p1">h3{font-size:17px;margin:8px 0}</p>
-<p class="p1">p{line-height:1.75;margin:8px 0}</p>
-<p class="p1">.hero p{font-size:14px;color:#c1dcd0;max-width:335px}</p>
-<p class="p1">.primary{background:#c4fc53;color:#102416;padding:13px 23px;border-radius:12px;font-weight:900;box-shadow:0 4px 0 #78a632}</p>
-<p class="p1">.primary:hover{background:#dbff91}</p>
-<p class="p1">.secondary{background:#203951;border:1px solid #36536b;border-radius:12px;padding:12px 18px;font-weight:700}</p>
-<p class="p1">.hero .primary{margin-top:12px}</p>
-<p class="p1">.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}</p>
-<p class="p1">.stat,.panel{border:1px solid #233d54;background:#102337;border-radius:17px;padding:17px}</p>
-<p class="p1">.stat b{font-size:25px;display:block;margin:3px 0;color:#f2f8ff;font-variant-numeric:tabular-nums}</p>
-<p class="p1">.stat span{font-size:12px;color:#9db3c8}</p>
-<p class="p1">.row{display:flex;align-items:center;justify-content:space-between;gap:10px}</p>
-<p class="p1">.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}</p>
-<p class="p1">.chapter{text-align:left;padding:18px;background:#11263a;border:1px solid #28445b;border-radius:18px;position:relative;overflow:hidden}</p>
-<p class="p1">.chapter:hover{border-color:var(--accent);transform:translateY(-3px)}</p>
-<p class="p1">.chapter .icon{font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--accent) 14%,transparent)}</p>
-<p class="p1">.number{font-weight:900;font-size:27px;color:#38536a;font-style:italic}</p>
-<p class="p1">.chapter h3{font-size:18px;margin:13px 0 4px}</p>
-<p class="p1">.chapter p{font-size:12px;color:#99b1c7;margin:0 0 14px;line-height:1.5}</p>
-<p class="p1">.bar{height:6px;border-radius:5px;background:#263e52;overflow:hidden;margin:11px 0}</p>
-<p class="p1">.bar i{display:block;height:100%;background:var(--accent,#c4fc53);border-radius:5px;transition:width .4s}</p>
-<p class="p1">.star{color:#ffd466;letter-spacing:2px}</p>
-<p class="p1">.note{font-size:13px;color:#a9c0d6;line-height:1.8;margin-top:16px}</p>
-<p class="p1">.tag{font-size:12px;color:#c4fc53;background:#203c35;border-radius:7px;padding:5px 9px;display:inline-block}</p>
-<p class="p1">.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}</p>
-<p class="p1">.tabs button{background:#172e43;border:1px solid #2a465e;border-radius:10px;padding:10px 12px;font-size:13px}</p>
-<p class="p1">.tabs .sel{background:#c4fc53;color:#102416;font-weight:800}</p>
-<p class="p1">.lesson{background:#11263a;border:1px solid #29445b;border-radius:17px;padding:18px;margin:12px 0}</p>
-<p class="p1">.lesson h3{margin:0 0 12px;color:#eaf4ff}</p>
-<p class="p1">.lesson ul{padding-left:21px;margin:10px 0}</p>
-<p class="p1">.lesson li{color:#d0e0ef;line-height:1.85;margin:5px 0}</p>
-<p class="p1">.formula{background:#0a1b2c;border-left:3px solid #c4fc53;padding:12px 14px;color:#d4fb90;font-weight:700;line-height:1.75;border-radius:0 10px 10px 0;margin:10px 0;white-space:pre-line}</p>
-<p class="p1">.trap{background:#392f26;color:#ffdc9c;border-radius:10px;padding:12px 14px;line-height:1.7;font-size:14px;margin-top:12px}</p>
-<p class="p1">.quiz{max-width:760px;margin:auto}</p>
-<p class="p1">.question{font-size:20px;line-height:1.65;font-weight:800;margin:15px 0 18px}</p>
-<p class="p1">.option{display:flex;text-align:left;align-items:center;gap:12px;width:100%;padding:14px;background:#172e44;border:1px solid #304c64;border-radius:13px;margin:10px 0;line-height:1.5}</p>
-<p class="p1">.option:hover:not(:disabled){border-color:#c4fc53;background:#203e48}</p>
-<p class="p1">.letter{width:31px;height:31px;border-radius:9px;background:#2a465f;display:grid;place-items:center;font-weight:800;flex:none}</p>
-<p class="p1">.option.right{background:#153e32;border-color:#8cdb65}</p>
-<p class="p1">.option.wrong{background:#462c36;border-color:#f27e88}</p>
-<p class="p1">.feedback{background:#0b1b2b;border-radius:13px;padding:16px;margin-top:16px;line-height:1.8}</p>
-<p class="p1">.good{color:#bff965}.bad{color:#ff99a4}</p>
-<p class="p1">.pitch{position:relative;border-radius:18px;overflow:hidden;margin:14px 0;background:#19523c;aspect-ratio:620/335}</p>
-<p class="p1">.pitch svg{display:block;width:100%;height:100%}</p>
-<p class="p1">.target{position:absolute;z-index:4;width:12%;height:21%;border-radius:50%;background:#c4fc5322;border:2px dashed #d7ff85;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;transform:translate(-50%,-50%);text-shadow:0 2px 4px #000}</p>
-<p class="p1">.target:hover{background:#c4fc5377}</p>
-<p class="p1">.target:active{transform:translate(-50%,-50%) scale(.9)}</p>
-<p class="p1">#ball{position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);font-size:clamp(25px,6vw,45px);z-index:5;pointer-events:none;filter:drop-shadow(0 5px 3px #0005)}</p>
-<p class="p1">#keeper{position:absolute;left:50%;top:43%;width:13%;transform:translate(-50%,-50%);z-index:3;pointer-events:none}</p>
-<p class="p1">#result{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:clamp(25px,6vw,50px);font-weight:1000;color:#d5ff77;white-space:nowrap;text-shadow:0 3px 12px #000;z-index:7}</p>
-<p class="p1">.center{text-align:center}</p>
-<p class="p1">.big{font-size:64px;margin:14px}</p>
-<p class="p1">.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}</p>
-<p class="p1">.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}</p>
-<p class="p1">.badge{text-align:center;border-radius:15px;background:#142b40;padding:16px;border:1px solid #29445b}</p>
-<p class="p1">.badge.locked{filter:grayscale(1);opacity:.55}</p>
-<p class="p1">.badge div{font-size:34px}</p>
-<p class="p1">.badge b{display:block;margin:8px 0}</p>
-<p class="p1">details{padding:14px 0;border-bottom:1px solid #29445b}</p>
-<p class="p1">summary{cursor:pointer;font-weight:700;line-height:1.6}</p>
-<p class="p1">details p{font-size:14px;color:#bed1e3}</p>
-<p class="p1">footer{font-size:11px;color:#7892aa;text-align:center;margin-top:26px;line-height:1.8}</p>
-<p class="p1">.link{background:none;color:#b8dcf8;padding:6px;font-size:13px}</p>
-<p class="p1">table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}</p>
-<p class="p1">td,th{padding:10px 5px;border-bottom:1px solid #30485f;text-align:left}</p>
-<p class="p1">th{color:#c4fc53}</p>
-<p class="p1">@media(max-width:650px){</p>
-<p class="p1">.app{padding:12px 11px 30px}.brand{font-size:16px}.brand small{font-size:10px}</p>
-<p class="p1">.grid{grid-template-columns:repeat(2,1fr);gap:9px}.chapter{padding:14px}</p>
-<p class="p1">.heroText{padding:21px 16px;width:75%}.heroArt{width:63%;right:-12%;opacity:.7}</p>
-<p class="p1">.hero p{font-size:13px}.stat{padding:12px 8px}.stat b{font-size:20px}.stat span{font-size:11px}</p>
-<p class="p1">.stats{gap:6px}.panel{padding:15px}.badges{grid-template-columns:repeat(2,1fr)}</p>
-<p class="p1">nav button{font-size:13px}.question{font-size:18px}.chapter h3{font-size:16px}</p>
-<p class="p1">.number{font-size:22px}.pill{padding:8px;font-size:12px}</p>
-<p class="p1">}</p>
-<p class="p1">@media print{body{background:white;color:#111}header,nav,footer,.tabs,.primary,.secondary,.link{display:none}.lesson,.panel{break-inside:avoid;background:white;color:#111;border-color:#aaa}.lesson h3,.lesson li,.formula,.trap,th,.muted,.note{color:#111;background:white}.app{max-width:none}}</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1">&lt;div class="app"&gt;</p>
-<p class="p1">&lt;header&gt;</p>
-<p class="p1">&lt;div class="brand"&gt;&lt;div class="logo"&gt;⚽&lt;/div&gt;&lt;div&gt;物理世界杯&lt;small&gt;人教版 · 八年级上册&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;button class="pill" id="level" onclick="show('honor')"&gt;&lt;/button&gt;</p>
-<p class="p1">&lt;/header&gt;</p>
-<p class="p1">&lt;nav id="nav"&gt;&lt;/nav&gt;</p>
-<p class="p1">&lt;main id="main"&gt;&lt;/main&gt;</p>
-<p class="p1">&lt;footer&gt;少年物理训练营 · 依据人教版八年级上册（2024年修订）章节编排&lt;br&gt;原创知识归纳与练习 · 可重复挑战 · 不设答题倒计时&lt;/footer&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">const chapters=[</p>
-<p class="p1">{</p>
-<p class="p1">name:"机械运动",icon:"⚡",color:"#bff65b",sub:"速度、测量与参照物",title:"闪电后卫",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["长度和时间的测量",["长度的基本单位是米，时间的基本单位是秒。","使用刻度尺前先看零刻度线、量程和分度值。视线与尺面垂直，读数估读到分度值的下一位。","测量结果由数字和单位组成。多次测量求平均值可以减小随机误差。"],"1 km＝1000 m　1 m＝100 cm＝1000 mm\n1 h＝60 min＝3600 s","误差不能完全消除。读错刻度属于错误，可以避免。"],</p>
-<p class="p1">["运动的描述",["物体位置随时间发生变化叫机械运动。","判断运动和静止，先选择参照物，再看相对位置是否改变。","物体的运动和静止具有相对性。"],"相对位置改变 → 运动\n相对位置不变 → 静止","坐在行驶的校车里，相对座椅静止，相对路边的树运动。"],</p>
-<p class="p1">["运动的快慢",["相同时间比路程，相同路程比时间。","速度表示物体运动的快慢。匀速直线运动的速度大小和方向都不变。","路程—时间图像的斜率表示速度，水平线表示静止。"],"v＝s/t　s＝vt　t＝s/v\n1 m/s＝3.6 km/h","全程平均速度要用总路程除以总时间，包括中途停留时间。"],</p>
-<p class="p1">["速度的测量",["用刻度尺测量路程，用停表测量时间。","斜面小车实验中，让小车从同一位置由静止释放，斜面坡度宜小，方便计时。","比较不同路段的平均速度，可以判断运动快慢是否变化。"],"平均速度＝总路程÷总时间","起点和终点要对准小车的同一部位。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["刻度尺的分度值是1 mm，哪一个长度记录最规范？","12.30 cm","12 cm","12.3 cm","1 mm＝0.1 cm，还要估读一位，因此记录到0.01 cm。",0],</p>
-<p class="p1">["你坐在开动的大巴车里，相对于自己的座椅，你处于什么状态？","静止","运动","无法判断","你与座椅之间的位置没有变化。",1],</p>
-<p class="p1">["你踢出的足球用2秒滚过30米，平均速度是多少？","15 m/s","60 m/s","32 m/s","v＝s/t＝30÷2＝15 m/s。",2],</p>
-<p class="p1">["对方前锋的速度为36 km/h，换算成米每秒是多少？","10 m/s","36 m/s","129.6 m/s","从km/h换算为m/s，要除以3.6。",2],</p>
-<p class="p1">["你先跑60米用10秒，休息5秒，再跑40米用10秒。全程平均速度是多少？","4 m/s","5 m/s","6 m/s","总路程100米，总时间25秒，平均速度为4 m/s。",3],</p>
-<p class="p1">["小车沿斜面下滑的实验中，坡度较小有什么好处？","运动时间较长，方便计时","完全消除误差","保证小车匀速运动","坡度较小通常使小车下滑时间更长，有利于减小计时误差。",3],</p>
-<p class="p1">["一名后卫以8 m/s的速度匀速回追，5秒可跑多远？","40 m","1.6 m","13 m","s＝vt＝8×5＝40 m。",2],</p>
-<p class="p1">["路程—时间图像中，有一段与时间轴平行的直线，表示什么？","静止","匀速前进","速度越来越快","时间增加而路程不变，物体处于静止状态。",2]</p>
-<p class="p1">]},</p>
-<p class="p1">{</p>
-<p class="p1">name:"声现象",icon:"🎧",color:"#62d8ff",sub:"声音、回声与降噪",title:"声波队长",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["声音的产生与传播",["声音由物体振动产生，通常以声波形式传播。","声音传播需要介质，真空不能传声。一般情况下，声音在固体中比在液体中快，在液体中比在气体中快。","15℃空气中的声速约为340 m/s。区分原声和回声通常需要至少约0.1秒的间隔。"],"回声测距 s＝vt/2","声音往返一次，测到的时间对应两倍距离。"],</p>
-<p class="p1">["声音的特性",["音调表示声音的高低，频率越高，音调越高。频率单位是赫兹（Hz）。","响度表示声音的强弱，与振幅、距离等因素有关。","音色与发声体的材料、结构等有关。人耳通常能听到约20～20000 Hz的声音。"],"高低看频率　强弱看振幅等因素\n辨别发声体看音色","男低音与女高音主要比较音调。调大音箱音量主要改变响度。"],</p>
-<p class="p1">["声的利用",["超声波频率高于20000 Hz，次声波频率低于20 Hz。","声能传递信息，如声呐测距、超声检查。","声能传递能量，如超声波清洗。"],"信息 → 探测、检查\n能量 → 清洗、碎石","听不见的声音也可能传递信息或能量。"],</p>
-<p class="p1">["噪声的危害和控制",["从物理角度看，噪声通常来自不规则振动。从环境角度看，干扰正常生活的声音都可能成为噪声。","声音强弱的等级常用分贝（dB）表示。","控制噪声可从声源、传播过程、人耳三个环节入手。"],"禁止鸣笛 → 声源\n隔音墙 → 传播过程\n耳塞 → 人耳","优美的音乐如果干扰了别人休息，也可能属于噪声。"],</p>
-<p class="p1">["实践 · 制作隔音房间模型",["用纸盒模拟房间，比较不同材料的隔音效果。","保持音源、音量、距离、材料厚度等条件一致，每次只改变材料种类。","多次测量盒外同一位置的声音等级，比较结果。"],"控制变量 → 测量记录 → 比较分析","吸声和隔声有区别，材料效果要通过实验比较。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["裁判吹哨时，声音产生的根本原因是什么？","物体振动","空气静止","光线反射","声音由振动产生，哨子内的空气振动发声。",0],</p>
-<p class="p1">["如果两名球员身处真空中，没有通信设备，能直接听到对方说话吗？","不能","能，声音更响","能，声音更快","真空中缺少传声介质。",0],</p>
-<p class="p1">["把音箱音量调大，主要改变声音的什么特性？","响度","音调","音色","音量变大主要使声音的响度增大。",1],</p>
-<p class="p1">["闭着眼睛也能听出是队长还是教练在说话，主要靠什么？","音色","声速","响度","不同人的声带和发声结构有差异，音色不同。",1],</p>
-<p class="p1">["球场旁有一面高墙，喊话后0.4秒听到回声，声速取340 m/s。墙有多远？","68 m","136 m","85 m","声音往返路程为136米，单程距离为68米。",0],</p>
-<p class="p1">["利用超声波清洗眼镜，主要利用了声可以传递什么？","能量","颜色","温度单位","超声波的振动能帮助清除污垢。",2],</p>
-<p class="p1">["球场外安装隔音墙，属于在哪个环节控制噪声？","传播过程中","声源处","人耳处","隔音墙阻碍声音向外传播。",3],</p>
-<p class="p1">["比较两种材料的隔音效果，最合理的做法是什么？","保持音量和距离相同，只换材料","同时改变音量和材料","每次随机选择测量距离","控制其他条件相同，才能比较材料带来的差异。",4],</p>
-<p class="p1">["其他条件相同，哨声频率从1000 Hz升到2000 Hz，听起来怎样？","音调变高","响度一定加倍","声速一定加倍","频率越高，音调越高。",1]</p>
-<p class="p1">]},</p>
-<p class="p1">{</p>
-<p class="p1">name:"物态变化",icon:"❄️",color:"#a2b6ff",sub:"温度与六种物态变化",title:"冰火守门员",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["温度",["温度表示物体的冷热程度，常用单位是摄氏度（℃）。","常用液体温度计利用液体热胀冷缩的性质制成。","测量前看量程和分度值，玻璃泡浸没在被测液体中，不碰容器底和壁。待示数稳定，视线与液柱上表面相平。"],"标准大气压下：冰水混合物约0℃，沸水约100℃","普通实验室温度计通常要留在被测液体中读数。"],</p>
-<p class="p1">["熔化和凝固",["固态变液态叫熔化，需要吸热。液态变固态叫凝固，需要放热。","晶体有确定的熔点。晶体在熔化过程中持续吸热，温度保持不变。","非晶体通常没有固定熔点。同种晶体在相同压强下，熔点与凝固点相同。"],"固 → 液：熔化吸热\n液 → 固：凝固放热","0℃的冰吸热熔化时，温度不一定升高。"],</p>
-<p class="p1">["汽化和液化",["液态变气态叫汽化，包括蒸发和沸腾。气态变液态叫液化。","蒸发可在任何温度下于液面发生。提高温度、增大表面积、加快空气流动可加快蒸发。","沸腾时液体内部和表面同时发生剧烈汽化，在压强不变时持续吸热、温度不变。","降低温度或在适当条件下压缩体积，可以使气体液化。"],"液 → 气：汽化吸热\n气 → 液：液化放热","白气是小液滴。真正的水蒸气通常看不见。"],</p>
-<p class="p1">["升华和凝华",["固态直接变气态叫升华，吸热。如干冰变成二氧化碳气体。","气态直接变固态叫凝华，放热。如水蒸气形成霜。"],"固 → 气：升华吸热\n气 → 固：凝华放热","霜通常由水蒸气直接凝华形成，露是液化形成的。"],</p>
-<p class="p1">["实践 · 探索厨房中的物态变化",["锅盖上的水珠来自水蒸气遇冷液化。","冷饮瓶外的水珠通常来自周围空气中的水蒸气。","气压越高，水的沸点通常越高。可利用生活现象判断物态变化前后的状态。"],"先认初态和末态，再判断吸热或放热","观察厨房现象时注意远离高温蒸汽，由成人操作热源。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["夏天比赛结束后，汗水蒸发让你感到凉快，原因是什么？","蒸发吸热","蒸发放热","凝固吸热","汗水蒸发需要从皮肤和周围环境吸收热量。",2],</p>
-<p class="p1">["冰镇运动饮料瓶外出现小水珠，发生了什么变化？","液化","熔化","升华","空气中的水蒸气遇到冷瓶壁，液化为小水滴。",4],</p>
-<p class="p1">["标准大气压下，纯冰正在熔化，继续吸热时温度怎样变化？","保持0℃","一定升高","一定降低","晶体熔化时吸热，温度保持不变。",1],</p>
-<p class="p1">["冬天清晨，草坪上覆盖一层白霜，属于什么现象？","凝华","凝固","液化","水蒸气直接变成固态小冰晶。",3],</p>
-<p class="p1">["舞台用的干冰直接变成气体，属于什么现象？","升华","汽化","凝华","固态直接变为气态叫升华。",3],</p>
-<p class="p1">["想快速晾干球衣，哪种方法最有效？","展开，放在温暖通风处","折叠放进密闭袋","放在潮湿的角落","增大表面积、提高温度、加快空气流动都能加快蒸发。",2],</p>
-<p class="p1">["用普通实验室温度计测水温时，应该怎样读数？","示数稳定后，玻璃泡仍浸在水中读数","取出来甩一甩再读","让玻璃泡紧贴杯底","离开被测液体后，示数可能发生变化。",0],</p>
-<p class="p1">["水在气压不变的条件下持续沸腾，继续加热会怎样？","吸热，温度保持不变","不再吸热","温度一定持续升高","沸腾需要持续吸热，气压不变时沸点保持不变。",2],</p>
-<p class="p1">["把饮用水冻成冰块，水会怎样？","凝固并放热","凝固并吸热","熔化并放热","液态变为固态是凝固，凝固过程放热。",1]</p>
-<p class="p1">]},</p>
-<p class="p1">{</p>
-<p class="p1">name:"光现象",icon:"🌈",color:"#ffbc61",sub:"光路、反射与折射",title:"光影魔术师",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["光的直线传播",["能够自行发光的物体叫光源。月亮反射太阳光，通常不属于光源。","光在同种均匀介质中沿直线传播。影子、日食、月食、小孔成像都与此有关。","小孔成像形成倒立的实像，像的形状与物体有关。"],"真空中光速 c≈3×10⁸ m/s","光可以在真空中传播，声音不可以。"],</p>
-<p class="p1">["光的反射",["过入射点且垂直于反射面的直线叫法线。入射角和反射角都相对于法线测量。","反射光线、入射光线与法线在同一平面，反射光线与入射光线分居法线两侧，反射角等于入射角。","镜面反射和漫反射都遵守反射定律。光路可逆。"],"反射角＝入射角\n光线与镜面的夹角＝90°－入射角","题目给的是光线与镜面的夹角时，先换成与法线的夹角。"],</p>
-<p class="p1">["平面镜成像",["平面镜成正立、等大的虚像，像和物关于镜面对称。","像距等于物距，像与物的连线垂直于镜面。虚像不能在光屏上呈现。","实验中用薄玻璃板便于确定像的位置，用相同的物体比较像的大小。"],"像距＝物距\n物像距离＝2×物距","人向镜子靠近时，像的实际大小不变。"],</p>
-<p class="p1">["光的折射",["光从一种介质斜射入另一种介质时，传播方向通常发生改变。","从空气斜射入水或玻璃，折射角通常小于入射角。反向传播时光路可逆。","垂直入射时传播方向不改变。水中的物体从岸上看通常显得较浅。"],"空气 → 水：向法线偏折\n水 → 空气：发生折射时远离法线","水中筷子看起来弯折，主要是折射现象。"],</p>
-<p class="p1">["光的色散",["白光通过三棱镜可以分解成红、橙、黄、绿、蓝、靛、紫等色光。","光的三原色是红、绿、蓝。","不透明物体的颜色与它反射的光有关，透明物体的颜色与它透过的光有关。红外线和紫外线属于不可见光。"],"红光＋绿光＋蓝光（适当比例）→ 白光","光的三原色与颜料混色的规律不同。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["夜场比赛时，球员脚下出现影子，主要因为光怎样传播？","在同种均匀介质中沿直线传播","发生色散","发生折射","人体挡住沿直线传播的光，在背光处形成影子。",0],</p>
-<p class="p1">["入射光线与镜面夹角为30°，反射角是多少？","60°","30°","90°","入射角＝90°－30°＝60°，反射角等于入射角。",1],</p>
-<p class="p1">["你站在平面镜前2米处，你和镜中的像相距多远？","4米","2米","1米","像在镜后2米处，物像相距4米。",2],</p>
-<p class="p1">["你向平面镜走近1米，像的实际大小怎样变化？","保持不变","变大","变小","平面镜所成的像始终与物等大。",2],</p>
-<p class="p1">["游泳池看起来比实际浅，主要是什么光现象？","折射","色散","直线传播","水中物体反射的光从水进入空气后发生折射。",3],</p>
-<p class="p1">["雨后出现彩虹，与白光的哪种现象密切相关？","色散","小孔成像","只有直线传播","不同颜色的光在水滴中的偏折程度不同。",4],</p>
-<p class="p1">["球场粗糙的白墙发生漫反射，它遵守反射定律吗？","遵守","不遵守","只有夜晚遵守","每条光线都遵守反射定律，只是各处法线方向不同。",1],</p>
-<p class="p1">["下列哪一个通常属于光源？","正在发光的球场灯","月亮","白色足球","球场灯本身正在发光，月亮和足球主要反射其他光源的光。",0],</p>
-<p class="p1">["把空气中的光线斜射入水中，折射光线通常怎样偏折？","靠近法线","远离法线","一定沿水面传播","从空气斜射入水中时，折射角小于入射角。",3]</p>
-<p class="p1">]},</p>
-<p class="p1">{</p>
-<p class="p1">name:"透镜及其应用",icon:"🔍",color:"#d6a4ff",sub:"相机、眼镜与成像规律",title:"鹰眼观察员",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["透镜",["凸透镜中间厚、边缘薄，对光有会聚作用。凹透镜中间薄、边缘厚，对光有发散作用。","平行于主光轴的光通过凸透镜后会聚于焦点。光心到焦点的距离叫焦距。","通过薄透镜光心的光线，传播方向近似不变。"],"焦距用 f 表示，物距用 u 表示，像距用 v 表示","会聚指光线相对原方向向主光轴偏折，出射光不一定立即相交。"],</p>
-<p class="p1">["生活中的透镜",["照相机通常成倒立、缩小的实像。","投影仪的凸透镜通常成倒立、放大的实像。","放大镜在物距小于焦距时成正立、放大的虚像。"],"相机：缩小实像\n投影：放大实像\n放大镜：放大虚像","实像能用光屏承接，虚像不能用光屏承接。"],</p>
-<p class="p1">["凸透镜成像的规律",["探究时，使烛焰中心、透镜光心和光屏中心大致在同一高度。","物距大于焦距时，物体靠近透镜，实像远离透镜并变大。","一倍焦距分虚实，二倍焦距分实像大小。"],"u＞2f → 倒立缩小实像\nu＝2f → 倒立等大实像\nf＜u＜2f → 倒立放大实像\nu＝f → 出射光平行，无有限距离的像\nu＜f → 正立放大虚像","焦点以内成虚像，不能在光屏上找到它。"],</p>
-<p class="p1">["眼睛和眼镜",["眼睛的晶状体和角膜等共同作用，使物体在视网膜上形成倒立、缩小的实像。","近视眼看远处物体时，像在视网膜前，用凹透镜矫正。","远视眼看近处物体时，像趋于成在视网膜后，用凸透镜矫正。"],"近视 → 像靠前 → 凹透镜\n远视 → 像靠后 → 凸透镜","近视眼镜具有发散作用，远视眼镜具有会聚作用。"],</p>
-<p class="p1">["实践 · 制作望远镜",["简易开普勒式望远镜可用两片凸透镜组成。","物镜焦距较长，使远处物体成倒立、缩小的实像。目镜焦距较短，起放大镜作用。","调节两镜距离，直到能清晰看见远处目标。"],"远处目标且眼睛放松观察时，镜间距约为两镜焦距之和","绝对不要用望远镜直接观察太阳。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["负责比赛直播的照相机，通常形成什么像？","倒立、缩小的实像","正立、放大的虚像","正立、等大的实像","远处球员位于镜头两倍焦距以外，形成倒立、缩小的实像。",1],</p>
-<p class="p1">["凸透镜焦距为10 cm，物体离透镜30 cm，成什么像？","倒立、缩小的实像","正立、放大的虚像","倒立、放大的实像","30 cm大于2f＝20 cm，因此成缩小实像。",2],</p>
-<p class="p1">["凸透镜焦距为10 cm，物距15 cm，成什么像？","倒立、放大的实像","倒立、缩小的实像","正立、等大的虚像","物距位于一倍与二倍焦距之间，成放大实像。",2],</p>
-<p class="p1">["凸透镜焦距为10 cm，用它观察距离5 cm的队徽，会看到什么？","正立、放大的虚像","倒立、缩小的实像","倒立、等大的实像","物距小于焦距，凸透镜起放大镜作用。",2],</p>
-<p class="p1">["近视球员通常应该配戴哪种透镜矫正视力？","凹透镜","凸透镜","平面镜","凹透镜使光线适当发散，使远处物体的像移到视网膜上。",3],</p>
-<p class="p1">["哪种透镜对光有会聚作用？","凸透镜","凹透镜","平面玻璃板","凸透镜通常中间厚、边缘薄，对光有会聚作用。",0],</p>
-<p class="p1">["简易开普勒式望远镜中，哪一个镜头通常焦距更长？","物镜","目镜","两者一定相等","物镜焦距较长，目镜焦距较短，目镜用于放大观察物镜形成的像。",4],</p>
-<p class="p1">["凸透镜焦距为8 cm，物体在16 cm处，像的大小如何？","与物体等大","比物体大","比物体小","物距等于二倍焦距，形成倒立、等大的实像。",2],</p>
-<p class="p1">["投影仪成清晰实像时，物体通常位于哪里？","一倍与二倍焦距之间","一倍焦距以内","二倍焦距以外","投影仪需要形成放大的实像。",1]</p>
-<p class="p1">]},</p>
-<p class="p1">{</p>
-<p class="p1">name:"质量与密度",icon:"⚖️",color:"#ff8a9c",sub:"天平、体积与密度计算",title:"装备工程师",</p>
-<p class="p1">lessons:[</p>
-<p class="p1">["质量",["质量是物体所含物质的多少，基本单位是千克（kg）。同一物体的质量通常不随形状、状态和位置改变。","托盘天平放在水平桌面上，游码归零，调节平衡螺母使横梁平衡。","称量时左物右码，用镊子加减砝码，最后移动游码。"],"1 t＝1000 kg　1 kg＝1000 g\n1 g＝1000 mg\n物体质量＝砝码总质量＋游码示数","称量时不能再用平衡螺母调节横梁平衡。"],</p>
-<p class="p1">["密度",["某种物质组成的物体，其质量与体积之比叫这种物质的密度。","在温度、状态等条件相同时，同种均匀物质的质量与体积成正比。","质量—体积图像中，纵轴为质量、横轴为体积时，斜率表示密度。"],"ρ＝m/V　m＝ρV　V＝m/ρ\n1 g/cm³＝1000 kg/m³\n水的密度约为1.0×10³ kg/m³","把均匀实心物体切成两半，质量和体积各减半，密度不变。"],</p>
-<p class="p1">["测量液体和固体的密度",["量筒放平，读水等液体的体积时，视线与凹液面最低处相平。","测不溶于水、不吸水且能沉入水中的固体，先称质量，再用排水法测体积。","测液体可先称烧杯和液体的总质量，倒一部分到量筒，再称烧杯和剩余液体的质量。"],"固体体积 V＝V₂－V₁\n倒出液体质量 m＝m₁－m₂\n1 mL＝1 cm³　1 L＝1000 mL","排水法测体积时，物体要完全浸没，避免附着气泡。"],</p>
-<p class="p1">["密度的应用",["可利用密度初步鉴别物质，判断物体是否空心，计算不易直接测量的质量或体积。","温度改变可能使体积发生变化，从而影响密度。","水在4℃附近密度最大。水结冰后质量不变，体积增大，密度减小。"],"实心材料体积＝质量÷材料密度\n空心部分体积＝外部总体积－实心材料体积","密度相同的物质不一定是同一种物质。"]</p>
-<p class="p1">],</p>
-<p class="p1">q:[</p>
-<p class="p1">["一个足球质量为450 g，合多少千克？","0.45 kg","4.5 kg","45 kg","1 kg＝1000 g，因此450 g＝0.45 kg。",0],</p>
-<p class="p1">["一块护腿板材料质量为120 g，体积为60 cm³，密度是多少？","2 g/cm³","0.5 g/cm³","7200 g/cm³","ρ＝m/V＝120÷60＝2 g/cm³。",1],</p>
-<p class="p1">["把一块均匀实心橡胶切成相等的两半，每一半的密度怎样变化？","保持不变","减半","变为两倍","质量和体积同时减半，比值不变。",1],</p>
-<p class="p1">["量筒水面原来是40 mL，石块完全浸没后是65 mL，石块体积是多少？","25 cm³","65 cm³","105 cm³","排水法测体积，V＝65－40＝25 cm³。",2],</p>
-<p class="p1">["烧杯和饮料总质量为180 g，倒出50 mL后剩余总质量为125 g。饮料密度是多少？","1.1 g/cm³","2.5 g/cm³","3.6 g/cm³","倒出饮料质量55 g，密度＝55÷50＝1.1 g/cm³。",2],</p>
-<p class="p1">["天平右盘砝码共50 g，游码示数为2.4 g，左盘物体质量是多少？","52.4 g","47.6 g","50 g","正常左物右码时，质量等于砝码总质量加游码示数。",0],</p>
-<p class="p1">["水结成冰后，在没有物质损失的情况下会怎样？","质量不变，体积增大","质量增大，体积不变","质量和体积都减小","水结冰后密度变小，相同质量占据的体积变大。",3],</p>
-<p class="p1">["某材料密度为2.7 g/cm³，换算成国际单位是多少？","2700 kg/m³","27 kg/m³","0.0027 kg/m³","1 g/cm³＝1000 kg/m³。",1],</p>
-<p class="p1">["一个金属球质量为78 g，金属密度为7.8 g/cm³，球的外部体积为15 cm³。空心部分体积多少？","5 cm³","10 cm³","15 cm³","金属本身体积＝78÷7.8＝10 cm³，空心部分为15－10＝5 cm³。",3]</p>
-<p class="p1">]}</p>
-<p class="p1">];</p>
-<p class="p1">const ALL=chapters.flatMap((c,i)=&gt;c.q.map((q,j)=&gt;i+"-"+j));</p>
-<p class="p1">const $=id=&gt;document.getElementById(id);</p>
-<p class="p1">const main=$("main");</p>
-<p class="p1">const key="physics_football_2024_v3";</p>
-<p class="p1">let S={done:[],wrong:[],goals:0,attempts:0,correct:0,best:0,shots:0,cup:false};</p>
-<p class="p1">let saved=true;</p>
-<p class="p1">try{let data=JSON.parse(localStorage.getItem(key));if(data)S={...S,...data}}catch(e){saved=false}</p>
-<p class="p1">let page="home",book=0,game=null,anim=0,timer=0,shotToken=0;</p>
-<p class="p1">function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){saved=false}updateLevel()}</p>
-<p class="p1">function updateLevel(){$("level").textContent="⭐ Lv."+Math.min(10,1+Math.floor(S.done.length/6))+" · "+S.done.length*10+" XP"}</p>
-<p class="p1">function shuffle(arr){let a=[...arr];for(let i=a.length-1;i&gt;0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}</p>
-<p class="p1">function getQ(id){let [i,j]=id.split("-").map(Number);return chapters[i].q[j]}</p>
-<p class="p1">function ci(id){return +id.split("-")[0]}</p>
-<p class="p1">function count(i){return S.done.filter(id=&gt;ci(id)===i).length}</p>
-<p class="p1">function mastered(i){return count(i)===chapters[i].q.length&amp;&amp;!S.wrong.some(id=&gt;ci(id)===i)}</p>
-<p class="p1">function stop(){cancelAnimationFrame(anim);clearTimeout(timer);shotToken++}</p>
-<p class="p1">function drawNav(){</p>
-<p class="p1">$("nav").innerHTML=[["home","⚽ 主场"],["book","📖 知识库"],["wrong","🎯 错题 "+S.wrong.length],["honor","🏆 荣誉"]].map(([k,v])=&gt;`&lt;button class="${page===k?"active":""}" onclick="show('${k}')"&gt;${v}&lt;/button&gt;`).join("")</p>
-<p class="p1">}</p>
-<p class="p1">function show(p){</p>
-<p class="p1">stop();page=p;game=null;drawNav();updateLevel();</p>
-<p class="p1">if(p==="home")home();</p>
-<p class="p1">if(p==="book")knowledge();</p>
-<p class="p1">if(p==="wrong")wrongPage();</p>
-<p class="p1">if(p==="honor")honor();</p>
-<p class="p1">window.scrollTo(0,0)</p>
-<p class="p1">}</p>
-<p class="p1">function stats(){return `&lt;div class="stats"&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;已攻克&lt;/span&gt;&lt;b&gt;${S.done.length}&lt;small&gt; / ${ALL.length}&lt;/small&gt;&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;进球数&lt;/span&gt;&lt;b style="color:#c4fc53"&gt;${S.goals} ⚽&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;最高连对&lt;/span&gt;&lt;b&gt;${S.best} 🔥&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;答题正确率&lt;/span&gt;&lt;b&gt;${S.attempts?Math.round(S.correct/S.attempts*100)+"%":"—"}&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;`}</p>
-<p class="p1">function heroArt(){return `&lt;svg class="heroArt" viewBox="0 0 440 280" preserveAspectRatio="xMidYMid slice"&gt;</p>
-<p class="p1">&lt;defs&gt;&lt;radialGradient id="glow"&gt;&lt;stop stop-color="#c4fc53" stop-opacity=".35"/&gt;&lt;stop offset="1" stop-color="#c4fc53" stop-opacity="0"/&gt;&lt;/radialGradient&gt;&lt;linearGradient id="jersey" x2="1" y2="1"&gt;&lt;stop stop-color="#dafe6e"/&gt;&lt;stop offset="1" stop-color="#75c942"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;</p>
-<p class="p1">&lt;circle cx="245" cy="125" r="176" fill="url(#glow)"/&gt;</p>
-<p class="p1">&lt;g stroke="#a6e8ba" fill="none" opacity=".24" stroke-width="2" transform="rotate(-17 240 130)"&gt;</p>
-<p class="p1">&lt;rect x="90" y="-18" width="315" height="350" rx="4"/&gt;</p>
-<p class="p1">&lt;path d="M90 141H405 M145 -18V56H350V-18 M184 -18V15H311V-18"/&gt;</p>
-<p class="p1">&lt;circle cx="247" cy="141" r="61"/&gt;&lt;circle cx="247" cy="141" r="3" fill="white"/&gt;</p>
-<p class="p1">&lt;/g&gt;</p>
-<p class="p1">&lt;g opacity=".55" stroke="#d9ff7f" stroke-linecap="round"&gt;&lt;path d="M134 85L241 51M125 100L182 81M260 236L395 191M305 231L390 203" stroke-width="4"/&gt;&lt;path d="M145 181L195 165M260 28L339 2" stroke-width="2"/&gt;&lt;/g&gt;</p>
-<p class="p1">&lt;ellipse cx="259" cy="254" rx="105" ry="10" fill="#001a18" opacity=".45"/&gt;</p>
-<p class="p1">&lt;g transform="translate(20 -2) rotate(9 225 150)"&gt;</p>
-<p class="p1">&lt;path d="M206 144L186 188L154 218L143 245L162 250L180 225L222 202L245 155Z" fill="#e29866"/&gt;</p>
-<p class="p1">&lt;path d="M230 147L264 180L304 169L341 144L353 161L310 201L262 211L214 183Z" fill="#f4b47e"/&gt;</p>
-<p class="p1">&lt;path d="M150 219L179 229L160 253L137 247Z M313 165L340 143L355 162L330 184Z" fill="#e4f4f6"/&gt;</p>
-<p class="p1">&lt;path d="M144 239L161 247L161 257L122 256Q110 250 128 246Z M338 145L347 132L361 139L361 166L350 166Z" fill="#fc8758"/&gt;</p>
-<p class="p1">&lt;path d="M188 135L237 133L268 170L240 192L218 173L203 198L172 182Z" fill="#123250"/&gt;</p>
-<p class="p1">&lt;path d="M199 84L166 90L124 68L113 81L159 114L193 109Z" fill="#efaa78"/&gt;</p>
-<p class="p1">&lt;path d="M240 82L263 95L287 126L298 119L275 76L248 64Z" fill="#f6ba84"/&gt;</p>
-<p class="p1">&lt;path d="M202 68L228 61L250 68L267 86L249 101L242 94L243 148Q213 163 184 143L190 107L175 114L159 91Z" fill="url(#jersey)"/&gt;</p>
-<p class="p1">&lt;path d="M206 56L225 53L231 70Q217 82 207 70Z" fill="#e99e6a"/&gt;</p>
-<p class="p1">&lt;ellipse cx="214" cy="42" rx="21" ry="25" fill="#f6b47d"/&gt;</p>
-<p class="p1">&lt;path d="M192 43Q181 17 208 12Q236 7 241 31L226 27L220 39L211 31L199 46Z" fill="#102a33"/&gt;</p>
-<p class="p1">&lt;path d="M196 80L190 139M242 76L238 139" stroke="#72b743" stroke-width="3"/&gt;</p>
-<p class="p1">&lt;text x="215" y="127" font-family="Arial" font-size="43" font-weight="900" text-anchor="middle" fill="#123a30"&gt;4&lt;/text&gt;</p>
-<p class="p1">&lt;/g&gt;</p>
-<p class="p1">&lt;g transform="translate(381 110) rotate(16)"&gt;&lt;circle r="31" fill="#f3fff9" stroke="#102b36" stroke-width="2"/&gt;</p>
-<p class="p1">&lt;path d="M0 -12L12 -3L7 11L-8 10L-13 -4Z M-9 -29L8 -29L12 -23L0 -19L-12 -23Z M27 -15L31 1L25 8L19 -5Z M20 22L5 31L-1 24L11 18Z M-27 15L-17 25L-12 18L-20 7Z M-30 -6L-24 -20L-16 -17L-19 -5Z" fill="#102b36"/&gt;</p>
-<p class="p1">&lt;path d="M0 -12V-20M12 -3L22 -6M7 11L12 20M-8 10L-14 19M-13 -4L-20 -8" stroke="#102b36" stroke-width="2" fill="none"/&gt;&lt;/g&gt;</p>
-<p class="p1">&lt;/svg&gt;`}</p>
-<p class="p1">function home(){</p>
-<p class="p1">let next=chapters.findIndex((c,i)=&gt;!mastered(i));</p>
-<p class="p1">main.innerHTML=`&lt;section class="hero"&gt;${heroArt()}&lt;div class="heroText"&gt;</p>
-<p class="p1">&lt;div class="kicker"&gt;PHYSICS CUP　/　01 赛季&lt;/div&gt;</p>
-<p class="p1">&lt;h1&gt;少年后卫，&lt;br&gt;登上冠军之巅！&lt;/h1&gt;</p>
-<p class="p1">&lt;p&gt;用物理解锁射门机会。闯过六大赛区，赢下属于你的世界杯。&lt;/p&gt;</p>
-<p class="p1">&lt;button class="primary" onclick="${next&lt;0?"finalGame()":`start(${next})`}"&gt;${S.done.length?"继续征战":"开始第一场比赛"}　→&lt;/button&gt;</p>
-<p class="p1">&lt;/div&gt;&lt;/section&gt;</p>
-<p class="p1">${stats()}</p>
-<p class="p1">&lt;div class="row"&gt;&lt;h2&gt;六大赛区&lt;/h2&gt;&lt;span class="muted"&gt;自由选关 · 每场约5分钟&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="grid"&gt;${chapters.map((c,i)=&gt;{</p>
-<p class="p1">let n=count(i),t=c.q.length;</p>
-<p class="p1">return `&lt;button class="chapter" style="--accent:${c.color}" onclick="start(${i})"&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;div class="icon"&gt;${c.icon}&lt;/div&gt;&lt;div class="number"&gt;0${i+1}&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;h3&gt;${c.name}&lt;/h3&gt;&lt;p&gt;${c.sub}&lt;/p&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;span class="muted"&gt;${n} / ${t} 题&lt;/span&gt;&lt;span class="star"&gt;${mastered(i)?"★★★":n&gt;=t*.6?"★★☆":n?"★☆☆":"☆☆☆"}&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="bar"&gt;&lt;i style="width:${100*n/t}%"&gt;&lt;/i&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;span style="color:${c.color};font-size:13px"&gt;${mastered(i)?"已通关 · 再挑战":n?"继续挑战":"进入赛区"}&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;/div&gt;&lt;/button&gt;`}).join("")}&lt;/div&gt;</p>
-<p class="p1">&lt;div class="panel" style="margin-top:16px;background:linear-gradient(115deg,#322e21,#14293b);border-color:#655736"&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;div&gt;&lt;div class="kicker" style="color:#ffce69"&gt;FINAL · 终极决赛&lt;/div&gt;&lt;h3&gt;🏆 物理世界杯决赛&lt;/h3&gt;&lt;p class="muted"&gt;每章随机抽取2题，答对10题夺冠。&lt;/p&gt;&lt;/div&gt;&lt;button class="primary" onclick="finalGame()"&gt;挑战&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="note"&gt;💡 每道新题首次答对获得10 XP，并解锁一次点球。观察门将移动，选择空当射门。答错会自动进入错题本，订正后即可移除。&lt;/div&gt;</p>
-<p class="p1">&lt;div class="note"&gt;${saved?"进度会尝试保存在当前浏览器中。":"当前预览环境未开放本地存储，进度在本次打开期间有效。"}&lt;/div&gt;`</p>
-<p class="p1">}</p>
-<p class="p1">function knowledge(){</p>
-<p class="p1">main.innerHTML=`&lt;div class="row"&gt;&lt;h2 style="margin:5px 0"&gt;📖 全册知识库&lt;/h2&gt;&lt;button class="secondary" onclick="book=6;knowledge();setTimeout(()=&gt;window.print(),200)"&gt;打印全册&lt;/button&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;p class="muted"&gt;6章 · 28节 · 核心公式、实验方法与易错点&lt;/p&gt;</p>
-<p class="p1">&lt;div class="tabs"&gt;${[...chapters.map(c=&gt;c.name),"全册"].map((n,i)=&gt;`&lt;button class="${book===i?"sel":""}" onclick="book=${i};knowledge()"&gt;${n}&lt;/button&gt;`).join("")}&lt;/div&gt;</p>
-<p class="p1">${chapters.map((c,i)=&gt;book===i||book===6?`&lt;div class="row"&gt;&lt;h2&gt;${c.icon} 第${"一二三四五六"[i]}章　${c.name}&lt;/h2&gt;&lt;button class="secondary" onclick="start(${i})"&gt;练习 →&lt;/button&gt;&lt;/div&gt;</p>
-<p class="p1">${c.lessons.map((l,j)=&gt;`&lt;section class="lesson"&gt;&lt;h3&gt;&lt;span style="color:${c.color}"&gt;${i+1}.${j+1}&lt;/span&gt;　${l[0]}&lt;/h3&gt;</p>
-<p class="p1">&lt;ul&gt;${l[1].map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join("")}&lt;/ul&gt;&lt;div class="formula"&gt;${l[2]}&lt;/div&gt;</p>
-<p class="p1">${i===4&amp;&amp;j===2?lensTable():""}</p>
-<p class="p1">&lt;div class="trap"&gt;⚠ 易错提醒　${l[3]}&lt;/div&gt;&lt;/section&gt;`).join("")}`:"").join("")}</p>
-<p class="p1">&lt;div class="panel"&gt;&lt;h3&gt;🔬 物理实验通用方法&lt;/h3&gt;&lt;p&gt;提出问题 → 猜想与假设 → 设计实验 → 收集数据 → 分析论证 → 评估与交流。&lt;/p&gt;&lt;p&gt;研究多个因素时，每次只改变一个因素。记录数据要写清单位，分析图像时先看横纵坐标和单位。&lt;/p&gt;&lt;/div&gt;`</p>
-<p class="p1">}</p>
-<p class="p1">function lensTable(){return `&lt;table&gt;&lt;tr&gt;&lt;th&gt;物距&lt;/th&gt;&lt;th&gt;像距&lt;/th&gt;&lt;th&gt;像的性质&lt;/th&gt;&lt;th&gt;应用&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1">&lt;tr&gt;&lt;td&gt;u＞2f&lt;/td&gt;&lt;td&gt;f＜v＜2f&lt;/td&gt;&lt;td&gt;倒立缩小实像&lt;/td&gt;&lt;td&gt;相机&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1">&lt;tr&gt;&lt;td&gt;u＝2f&lt;/td&gt;&lt;td&gt;v＝2f&lt;/td&gt;&lt;td&gt;倒立等大实像&lt;/td&gt;&lt;td&gt;测焦距&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1">&lt;tr&gt;&lt;td&gt;f＜u＜2f&lt;/td&gt;&lt;td&gt;v＞2f&lt;/td&gt;&lt;td&gt;倒立放大实像&lt;/td&gt;&lt;td&gt;投影&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1">&lt;tr&gt;&lt;td&gt;u＝f&lt;/td&gt;&lt;td&gt;无有限像距&lt;/td&gt;&lt;td&gt;平行光出射&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1">&lt;tr&gt;&lt;td&gt;u＜f&lt;/td&gt;&lt;td&gt;物像同侧&lt;/td&gt;&lt;td&gt;正立放大虚像&lt;/td&gt;&lt;td&gt;放大镜&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`}</p>
-<p class="p1">function start(i){</p>
-<p class="p1">let ids=ALL.filter(id=&gt;ci(id)===i);</p>
-<p class="p1">let rest=ids.filter(id=&gt;!S.done.includes(id)||S.wrong.includes(id));</p>
-<p class="p1">begin(shuffle(rest.length?rest:ids),chapters[i].name,i)</p>
-<p class="p1">}</p>
-<p class="p1">function begin(ids,title,mode){</p>
-<p class="p1">stop();page="game";drawNav();</p>
-<p class="p1">game={ids,title,mode,pos:0,right:0,goals:0,streak:0,miss:[],answered:false};</p>
-<p class="p1">question()</p>
-<p class="p1">}</p>
-<p class="p1">function finalGame(){begin(shuffle(chapters.flatMap((c,i)=&gt;shuffle(ALL.filter(id=&gt;ci(id)===i)).slice(0,2))),"世界杯决赛","final")}</p>
-<p class="p1">function qhead(){</p>
-<p class="p1">let g=game;</p>
-<p class="p1">return `&lt;div class="row"&gt;&lt;button class="link" onclick="show('home')"&gt;← 主场&lt;/button&gt;&lt;b&gt;${g.title}&lt;/b&gt;&lt;span class="pill"&gt;⚽ ${g.goals}　🔥 ${g.streak}&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="bar"&gt;&lt;i style="width:${100*(g.pos+(g.answered?1:0))/g.ids.length}%"&gt;&lt;/i&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;span class="muted"&gt;第 ${g.pos+1} / ${g.ids.length} 题&lt;/span&gt;&lt;span class="good"&gt;答对 ${g.right} 题&lt;/span&gt;&lt;/div&gt;`</p>
-<p class="p1">}</p>
-<p class="p1">function question(){</p>
-<p class="p1">if(!game)return;</p>
-<p class="p1">if(game.pos&gt;=game.ids.length){finish();return}</p>
-<p class="p1">game.answered=false;</p>
-<p class="p1">let id=game.ids[game.pos],q=getQ(id),c=chapters[ci(id)];</p>
-<p class="p1">game.options=shuffle([1,2,3]);</p>
-<p class="p1">main.innerHTML=`&lt;div class="quiz"&gt;${qhead()}</p>
-<p class="p1">&lt;div class="panel" style="margin-top:16px"&gt;</p>
-<p class="p1">&lt;div class="row"&gt;&lt;span class="tag"&gt;${c.icon} ${c.lessons[q[5]][0]}&lt;/span&gt;&lt;span class="muted"&gt;战术判断&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="question"&gt;${q[0]}&lt;/div&gt;</p>
-<p class="p1">${game.options.map((k,i)=&gt;`&lt;button id="opt${k}" class="option" onclick="answer(${k})"&gt;&lt;span class="letter"&gt;${"ABC"[i]}&lt;/span&gt;&lt;span&gt;${q[k]}&lt;/span&gt;&lt;/button&gt;`).join("")}</p>
-<p class="p1">&lt;div id="feed"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;details style="margin-top:8px"&gt;&lt;summary&gt;💡 需要教练提示？&lt;/summary&gt;&lt;div class="formula"&gt;${c.lessons[q[5]][2]}&lt;/div&gt;&lt;p&gt;${c.lessons[q[5]][1][0]}&lt;/p&gt;&lt;/details&gt;</p>
-<p class="p1">&lt;/div&gt;`;</p>
-<p class="p1">window.scrollTo(0,0)</p>
-<p class="p1">}</p>
-<p class="p1">function answer(k){</p>
-<p class="p1">let g=game;if(!g||g.answered)return;</p>
-<p class="p1">g.answered=true;let id=g.ids[g.pos],q=getQ(id),ok=k===1,fresh=!S.done.includes(id);</p>
-<p class="p1">S.attempts++;</p>
-<p class="p1">for(let k of [1,2,3])$("opt"+k).disabled=true;</p>
-<p class="p1">$("opt1").classList.add("right");</p>
-<p class="p1">if(!ok)$("opt"+k).classList.add("wrong");</p>
-<p class="p1">if(ok){</p>
-<p class="p1">g.right++;g.streak++;S.correct++;S.best=Math.max(S.best,g.streak);</p>
-<p class="p1">if(fresh)S.done.push(id);</p>
-<p class="p1">S.wrong=S.wrong.filter(x=&gt;x!==id)</p>
-<p class="p1">}else{</p>
-<p class="p1">g.streak=0;g.miss.push(id);if(!S.wrong.includes(id))S.wrong.push(id)</p>
-<p class="p1">}</p>
-<p class="p1">save();drawNav();</p>
-<p class="p1">$("feed").innerHTML=`&lt;div class="feedback"&gt;&lt;b class="${ok?"good":"bad"}"&gt;${ok?"漂亮！判断正确 "+(fresh?"＋10 XP":""):"这球需要复盘"}&lt;/b&gt;</p>
-<p class="p1">&lt;p&gt;${ok?"":"正确答案是 &lt;b&gt;"+q[1]+"&lt;/b&gt;。&lt;br&gt;"}${q[4]}&lt;/p&gt;</p>
-<p class="p1">${!ok?`&lt;div class="formula"&gt;${chapters[ci(id)].lessons[q[5]][2]}&lt;/div&gt;&lt;small&gt;已加入错题本，随时可以重新挑战。&lt;/small&gt;`:""}</p>
-<p class="p1">&lt;div class="actions"&gt;${ok?`&lt;button class="primary" onclick="shoot()"&gt;⚽ 我要射门&lt;/button&gt;&lt;button class="secondary" onclick="next()"&gt;跳过射门&lt;/button&gt;`:`&lt;button class="primary" onclick="next()"&gt;明白了，继续 →&lt;/button&gt;`}&lt;/div&gt;&lt;/div&gt;`;</p>
-<p class="p1">$("feed").scrollIntoView({block:"nearest",behavior:"smooth"})</p>
-<p class="p1">}</p>
-<p class="p1">function next(){stop();if(!game)return;game.pos++;question()}</p>
-<p class="p1">function shoot(){</p>
-<p class="p1">if(!game||!game.answered)return;</p>
-<p class="p1">stop();let token=shotToken;</p>
-<p class="p1">main.innerHTML=`&lt;div class="quiz"&gt;${qhead()}&lt;h2 class="center"&gt;点球时刻！&lt;/h2&gt;</p>
-<p class="p1">&lt;p class="center muted"&gt;观察守门员，点击球门里的三个目标之一。&lt;/p&gt;</p>
-<p class="p1">&lt;div class="pitch" id="pitch"&gt;</p>
-<p class="p1">&lt;svg viewBox="0 0 620 335"&gt;</p>
-<p class="p1">&lt;defs&gt;</p>
-<p class="p1">&lt;pattern id="crowd" width="29" height="24" patternUnits="userSpaceOnUse"&gt;&lt;circle cx="7" cy="8" r="4" fill="#72a7b9"/&gt;&lt;circle cx="22" cy="17" r="5" fill="#e7c16b"/&gt;&lt;circle cx="23" cy="3" r="3" fill="#dbeef9"/&gt;&lt;circle cx="8" cy="22" r="3" fill="#9dc981"/&gt;&lt;/pattern&gt;</p>
-<p class="p1">&lt;pattern id="net" width="15" height="14" patternUnits="userSpaceOnUse"&gt;&lt;path d="M0 0H15V14" stroke="#e6f6ff" stroke-width="1" opacity=".42" fill="none"/&gt;&lt;/pattern&gt;</p>
-<p class="p1">&lt;linearGradient id="grass" x2="0" y2="1"&gt;&lt;stop stop-color="#208460"/&gt;&lt;stop offset="1" stop-color="#0a5139"/&gt;&lt;/linearGradient&gt;</p>
-<p class="p1">&lt;/defs&gt;</p>
-<p class="p1">&lt;rect width="620" height="335" fill="#163348"/&gt;</p>
-<p class="p1">&lt;rect width="620" height="110" fill="url(#crowd)" opacity=".68"/&gt;</p>
-<p class="p1">&lt;path d="M0 40H620M0 88H620" stroke="#0c253b" stroke-width="10"/&gt;</p>
-<p class="p1">&lt;rect y="108" width="620" height="227" fill="url(#grass)"/&gt;</p>
-<p class="p1">&lt;path d="M0 126H620M0 176H620M0 246H620M0 328H620" stroke="#60ab73" stroke-width="23" opacity=".2"/&gt;</p>
-<p class="p1">&lt;path d="M86 175H534L620 295H0Z" stroke="#dbf5df" stroke-width="3" opacity=".8" fill="none"/&gt;</p>
-<p class="p1">&lt;path d="M150 75L116 176H504L470 75Z" fill="#143e39" opacity=".65"/&gt;</p>
-<p class="p1">&lt;rect x="114" y="55" width="392" height="121" fill="url(#net)"/&gt;</p>
-<p class="p1">&lt;path d="M114 176V55H506V176" stroke="#edfaff" stroke-width="8" fill="none" stroke-linejoin="round"/&gt;</p>
-<p class="p1">&lt;path d="M114 176H506" stroke="#edfff9" stroke-width="3"/&gt;</p>
-<p class="p1">&lt;ellipse cx="310" cy="282" rx="9" ry="4" fill="white"/&gt;</p>
-<p class="p1">&lt;/svg&gt;</p>
-<p class="p1">&lt;div id="keeper"&gt;&lt;svg viewBox="0 0 80 105"&gt;&lt;ellipse cx="40" cy="100" rx="32" ry="4" fill="#03281f" opacity=".6"/&gt;&lt;path d="M32 61L21 83L15 99M48 61L59 83L65 99" fill="none" stroke="#1a2d48" stroke-width="12" stroke-linecap="round"/&gt;&lt;path d="M27 33L14 45L5 28M53 33L66 45L75 28" stroke="#ff9b44" stroke-width="10" stroke-linecap="round" fill="none"/&gt;&lt;circle cx="5" cy="26" r="5" fill="white"/&gt;&lt;circle cx="75" cy="26" r="5" fill="white"/&gt;&lt;rect x="24" y="25" width="32" height="43" rx="9" fill="#ff8a38"/&gt;&lt;circle cx="40" cy="16" r="13" fill="#f3b47d"/&gt;&lt;path d="M27 14Q28 -1 40 1Q55 1 53 14Q41 7 27 14" fill="#273046"/&gt;&lt;text x="40" y="55" font-size="24" text-anchor="middle" font-weight="900" fill="#16283a"&gt;1&lt;/text&gt;&lt;/svg&gt;&lt;/div&gt;</p>
-<p class="p1">${[27,50,73].map((x,i)=&gt;`&lt;button class="target" style="left:${x}%;top:33%" aria-label="${["左","中","右"][i]}侧射门" onclick="kick(${x})"&gt;${["↖","↑","↗"][i]}&lt;/button&gt;`).join("")}</p>
-<p class="p1">&lt;div id="ball"&gt;⚽&lt;/div&gt;&lt;div id="result"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;&lt;div id="shotFeed" class="center"&gt;&lt;p&gt;等他移开，再果断出脚！&lt;/p&gt;&lt;button class="link" onclick="next()"&gt;跳过本次射门&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
-<p class="p1">game.kicked=false;</p>
-<p class="p1">let startTime=performance.now();</p>
-<p class="p1">function move(t){</p>
-<p class="p1">if(token!==shotToken||!game||game.kicked)return;</p>
-<p class="p1">game.kx=50+22*Math.sin((t-startTime)/600);</p>
-<p class="p1">$("keeper").style.left=game.kx+"%";</p>
-<p class="p1">anim=requestAnimationFrame(move)</p>
-<p class="p1">}</p>
-<p class="p1">move(startTime);window.scrollTo(0,0)</p>
-<p class="p1">}</p>
-<p class="p1">function kick(x){</p>
-<p class="p1">if(!game||game.kicked)return;</p>
-<p class="p1">game.kicked=true;cancelAnimationFrame(anim);</p>
-<p class="p1">document.querySelectorAll(".target").forEach(b=&gt;b.style.display="none");</p>
-<p class="p1">let goal=Math.abs(game.kx-x)&gt;12;</p>
-<p class="p1">let ball=$("ball");ball.style.transition="left .48s ease-out,top .48s ease-out,transform .48s ease-out";</p>
-<p class="p1">ball.style.left=x+"%";ball.style.top="33%";ball.style.transform="translate(-50%,-50%) scale(.48) rotate(480deg)";</p>
-<p class="p1">$("keeper").style.transition="transform .36s,left .36s";</p>
-<p class="p1">$("keeper").style.left=(goal?game.kx+(x&gt;game.kx?5:-5):x)+"%";</p>
-<p class="p1">$("keeper").style.transform=`translate(-50%,-60%) rotate(${x&gt;game.kx?38:-38}deg)`;</p>
-<p class="p1">S.shots++;if(goal){S.goals++;game.goals++}save();</p>
-<p class="p1">$("shotFeed").innerHTML="";</p>
-<p class="p1">timer=setTimeout(()=&gt;{</p>
-<p class="p1">$("result").textContent=goal?"GOOOAL! ⚽":"被扑出了！";</p>
-<p class="p1">$("result").style.color=goal?"#d5ff77":"#ffe1bb";</p>
-<p class="p1">$("shotFeed").innerHTML=`&lt;p&gt;${goal?"漂亮的射门！本场已攻入 "+game.goals+" 球。":"没关系，物理题的得分已经保留。"}&lt;/p&gt;&lt;button class="primary" onclick="next()"&gt;${game.pos===game.ids.length-1?"查看比赛结果":"下一回合 →"}&lt;/button&gt;`</p>
-<p class="p1">},530)</p>
-<p class="p1">}</p>
-<p class="p1">function finish(){</p>
-<p class="p1">let g=game,final=g.mode==="final",win=final?g.right&gt;=10:g.right===g.ids.length;</p>
-<p class="p1">if(final&amp;&amp;win){S.cup=true;save()}</p>
-<p class="p1">let ratio=Math.round(100*g.right/g.ids.length);</p>
-<p class="p1">main.innerHTML=`&lt;div class="quiz"&gt;&lt;div class="panel center"&gt;</p>
-<p class="p1">&lt;div class="big"&gt;${win?"🏆":ratio&gt;=60?"🥈":"💪"}&lt;/div&gt;</p>
-<p class="p1">&lt;div class="kicker"&gt;${g.title} · 比赛结束&lt;/div&gt;</p>
-<p class="p1">&lt;h2&gt;${final?(win?"你是物理世界杯冠军！":"继续训练，向冠军冲刺！"):win?"全对！完美表现！":"比赛完成，看看复盘吧"}&lt;/h2&gt;</p>
-<p class="p1">&lt;div class="star" style="font-size:32px"&gt;${win?"★★★":ratio&gt;=60?"★★☆":"★☆☆"}&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stats" style="grid-template-columns:repeat(3,1fr)"&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;答对&lt;/span&gt;&lt;b&gt;${g.right}/${g.ids.length}&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;正确率&lt;/span&gt;&lt;b&gt;${ratio}%&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="stat"&gt;&lt;span&gt;进球&lt;/span&gt;&lt;b&gt;${g.goals}&lt;/b&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;p&gt;${g.miss.length?"这场比赛还有 "+g.miss.length+" 个知识点值得再练一次。":"今天的知识点全部拿下，继续保持！"}&lt;/p&gt;</p>
-<p class="p1">&lt;div class="actions"&gt;${g.miss.length?`&lt;button class="primary" onclick="retryMiss()"&gt;重新挑战错题&lt;/button&gt;`:typeof g.mode==="number"&amp;&amp;g.mode&lt;5?`&lt;button class="primary" onclick="start(${g.mode+1})"&gt;下一赛区 →&lt;/button&gt;`:`&lt;button class="primary" onclick="finalGame()"&gt;挑战决赛&lt;/button&gt;`}</p>
-<p class="p1">&lt;button class="secondary" onclick="show('home')"&gt;返回主场&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1">${g.miss.length?`&lt;h2&gt;📋 教练复盘&lt;/h2&gt;${review(g.miss)}`:""}&lt;/div&gt;`;</p>
-<p class="p1">window.scrollTo(0,0)</p>
-<p class="p1">}</p>
-<p class="p1">function retryMiss(){let a=[...game.miss];begin(shuffle(a),"赛后补练","review")}</p>
-<p class="p1">function review(ids){return ids.map(id=&gt;{</p>
-<p class="p1">let q=getQ(id),c=chapters[ci(id)];</p>
-<p class="p1">return `&lt;div class="lesson"&gt;&lt;span class="tag"&gt;${c.name} · ${c.lessons[q[5]][0]}&lt;/span&gt;&lt;h3 style="margin-top:12px"&gt;${q[0]}&lt;/h3&gt;&lt;details&gt;&lt;summary&gt;查看正确答案与解析&lt;/summary&gt;&lt;p class="good"&gt;${q[1]}&lt;/p&gt;&lt;p&gt;${q[4]}&lt;/p&gt;&lt;div class="formula"&gt;${c.lessons[q[5]][2]}&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;`}).join("")}</p>
-<p class="p1">function wrongPage(){</p>
-<p class="p1">main.innerHTML=`&lt;h2&gt;🎯 我的错题本&lt;/h2&gt;${S.wrong.length?`&lt;div class="panel"&gt;&lt;div class="row"&gt;&lt;div&gt;&lt;b&gt;待攻克 ${S.wrong.length} 题&lt;/b&gt;&lt;p class="muted"&gt;再次答对后自动移出错题本。&lt;/p&gt;&lt;/div&gt;&lt;button class="primary" onclick="begin(shuffle(S.wrong),'错题特训','review')"&gt;开始特训&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;${review(S.wrong)}`:`&lt;div class="panel center"&gt;&lt;div class="big"&gt;🛡️&lt;/div&gt;&lt;h3&gt;目前没有待订正的错题&lt;/h3&gt;&lt;p class="muted"&gt;每一次失误都是发现薄弱点的机会。&lt;/p&gt;&lt;div class="actions"&gt;&lt;button class="primary" onclick="show('home')"&gt;去比赛&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`}`</p>
-<p class="p1">}</p>
-<p class="p1">function honor(){</p>
-<p class="p1">let badges=chapters.map((c,i)=&gt;[c.icon,c.title,c.name+"全部攻克",mastered(i)]);</p>
-<p class="p1">badges.push(["🔥","连胜高手","单场连续答对5题",S.best&gt;=5],["⚽","金靴射手","累计打进10球",S.goals&gt;=10],["🏆","世界杯冠军","决赛答对至少10题",S.cup]);</p>
-<p class="p1">main.innerHTML=`&lt;h2&gt;🏆 我的荣誉室&lt;/h2&gt;${stats()}</p>
-<p class="p1">&lt;div class="panel"&gt;&lt;div class="row"&gt;&lt;b&gt;总经验 ${S.done.length*10} XP&lt;/b&gt;&lt;span class="star"&gt;${badges.filter(b=&gt;b[3]).length} / 9 枚勋章&lt;/span&gt;&lt;/div&gt;&lt;div class="bar"&gt;&lt;i style="width:${100*S.done.length/ALL.length}%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;全册学习进度 ${Math.round(S.done.length/ALL.length*100)}%　·　射门命中率 ${S.shots?Math.round(S.goals/S.shots*100)+"%":"—"}&lt;/small&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;h2&gt;赛季勋章&lt;/h2&gt;&lt;div class="badges"&gt;${badges.map(b=&gt;`&lt;div class="badge ${b[3]?"":"locked"}"&gt;&lt;div&gt;${b[0]}&lt;/div&gt;&lt;b&gt;${b[1]}&lt;/b&gt;&lt;small&gt;${b[3]?"✓ 已获得":b[2]}&lt;/small&gt;&lt;/div&gt;`).join("")}&lt;/div&gt;</p>
-<p class="p1">&lt;h2&gt;学习报告&lt;/h2&gt;&lt;div class="panel"&gt;${chapters.map((c,i)=&gt;`&lt;div style="margin-bottom:16px;--accent:${c.color}"&gt;&lt;div class="row"&gt;&lt;b&gt;${c.icon} ${c.name}&lt;/b&gt;&lt;small&gt;${count(i)}/${c.q.length} 已答对 · ${S.wrong.filter(id=&gt;ci(id)===i).length} 待订正&lt;/small&gt;&lt;/div&gt;&lt;div class="bar"&gt;&lt;i style="width:${100*count(i)/c.q.length}%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;`).join("")}</p>
-<p class="p1">&lt;p class="note"&gt;建议每天用10～15分钟完成一个赛区。先看知识库，再做挑战，第二天优先复习错题。六章练习完成后参加决赛。&lt;/p&gt;</p>
-<p class="p1">&lt;/div&gt;&lt;div class="center" style="margin-top:24px"&gt;&lt;button class="link" onclick="resetProgress()"&gt;重置本赛季进度&lt;/button&gt;&lt;/div&gt;`</p>
-<p class="p1">}</p>
-<p class="p1">function resetProgress(){</p>
-<p class="p1">if(!confirm("确定清空全部学习进度、错题和勋章吗？此操作无法撤销。"))return;</p>
-<p class="p1">S={done:[],wrong:[],goals:0,attempts:0,correct:0,best:0,shots:0,cup:false};save();show("home")</p>
-<p class="p1">}</p>
-<p class="p1">show("home");</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">⚽</div><div>物理世界杯<small>人教版 · 八年级上册</small></div></div>
+<button class="pill" id="level" onclick="show('honor')"></button>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>少年物理训练营 · 依据人教版八年级上册（2024年修订）章节编排<br>原创知识归纳与练习 · 可重复挑战 · 不设答题倒计时</footer>
+</div>
+<script>
+const chapters=[
+{
+name:"机械运动",icon:"⚡",color:"#bff65b",sub:"速度、测量与参照物",title:"闪电后卫",
+lessons:[
+["长度和时间的测量",["长度的基本单位是米，时间的基本单位是秒。","使用刻度尺前先看零刻度线、量程和分度值。视线与尺面垂直，读数估读到分度值的下一位。","测量结果由数字和单位组成。多次测量求平均值可以减小随机误差。"],"1 km＝1000 m　1 m＝100 cm＝1000 mm\n1 h＝60 min＝3600 s","误差不能完全消除。读错刻度属于错误，可以避免。"],
+["运动的描述",["物体位置随时间发生变化叫机械运动。","判断运动和静止，先选择参照物，再看相对位置是否改变。","物体的运动和静止具有相对性。"],"相对位置改变 → 运动\n相对位置不变 → 静止","坐在行驶的校车里，相对座椅静止，相对路边的树运动。"],
+["运动的快慢",["相同时间比路程，相同路程比时间。","速度表示物体运动的快慢。匀速直线运动的速度大小和方向都不变。","路程—时间图像的斜率表示速度，水平线表示静止。"],"v＝s/t　s＝vt　t＝s/v\n1 m/s＝3.6 km/h","全程平均速度要用总路程除以总时间，包括中途停留时间。"],
+["速度的测量",["用刻度尺测量路程，用停表测量时间。","斜面小车实验中，让小车从同一位置由静止释放，斜面坡度宜小，方便计时。","比较不同路段的平均速度，可以判断运动快慢是否变化。"],"平均速度＝总路程÷总时间","起点和终点要对准小车的同一部位。"]
+],
+q:[
+["刻度尺的分度值是1 mm，哪一个长度记录最规范？","12.30 cm","12 cm","12.3 cm","1 mm＝0.1 cm，还要估读一位，因此记录到0.01 cm。",0],
+["你坐在开动的大巴车里，相对于自己的座椅，你处于什么状态？","静止","运动","无法判断","你与座椅之间的位置没有变化。",1],
+["你踢出的足球用2秒滚过30米，平均速度是多少？","15 m/s","60 m/s","32 m/s","v＝s/t＝30÷2＝15 m/s。",2],
+["对方前锋的速度为36 km/h，换算成米每秒是多少？","10 m/s","36 m/s","129.6 m/s","从km/h换算为m/s，要除以3.6。",2],
+["你先跑60米用10秒，休息5秒，再跑40米用10秒。全程平均速度是多少？","4 m/s","5 m/s","6 m/s","总路程100米，总时间25秒，平均速度为4 m/s。",3],
+["小车沿斜面下滑的实验中，坡度较小有什么好处？","运动时间较长，方便计时","完全消除误差","保证小车匀速运动","坡度较小通常使小车下滑时间更长，有利于减小计时误差。",3],
+["一名后卫以8 m/s的速度匀速回追，5秒可跑多远？","40 m","1.6 m","13 m","s＝vt＝8×5＝40 m。",2],
+["路程—时间图像中，有一段与时间轴平行的直线，表示什么？","静止","匀速前进","速度越来越快","时间增加而路程不变，物体处于静止状态。",2]
+]},
+{
+name:"声现象",icon:"🎧",color:"#62d8ff",sub:"声音、回声与降噪",title:"声波队长",
+lessons:[
+["声音的产生与传播",["声音由物体振动产生，通常以声波形式传播。","声音传播需要介质，真空不能传声。一般情况下，声音在固体中比在液体中快，在液体中比在气体中快。","15℃空气中的声速约为340 m/s。区分原声和回声通常需要至少约0.1秒的间隔。"],"回声测距 s＝vt/2","声音往返一次，测到的时间对应两倍距离。"],
+["声音的特性",["音调表示声音的高低，频率越高，音调越高。频率单位是赫兹（Hz）。","响度表示声音的强弱，与振幅、距离等因素有关。","音色与发声体的材料、结构等有关。人耳通常能听到约20～20000 Hz的声音。"],"高低看频率　强弱看振幅等因素\n辨别发声体看音色","男低音与女高音主要比较音调。调大音箱音量主要改变响度。"],
+["声的利用",["超声波频率高于20000 Hz，次声波频率低于20 Hz。","声能传递信息，如声呐测距、超声检查。","声能传递能量，如超声波清洗。"],"信息 → 探测、检查\n能量 → 清洗、碎石","听不见的声音也可能传递信息或能量。"],
+["噪声的危害和控制",["从物理角度看，噪声通常来自不规则振动。从环境角度看，干扰正常生活的声音都可能成为噪声。","声音强弱的等级常用分贝（dB）表示。","控制噪声可从声源、传播过程、人耳三个环节入手。"],"禁止鸣笛 → 声源\n隔音墙 → 传播过程\n耳塞 → 人耳","优美的音乐如果干扰了别人休息，也可能属于噪声。"],
+["实践 · 制作隔音房间模型",["用纸盒模拟房间，比较不同材料的隔音效果。","保持音源、音量、距离、材料厚度等条件一致，每次只改变材料种类。","多次测量盒外同一位置的声音等级，比较结果。"],"控制变量 → 测量记录 → 比较分析","吸声和隔声有区别，材料效果要通过实验比较。"]
+],
+q:[
+["裁判吹哨时，声音产生的根本原因是什么？","物体振动","空气静止","光线反射","声音由振动产生，哨子内的空气振动发声。",0],
+["如果两名球员身处真空中，没有通信设备，能直接听到对方说话吗？","不能","能，声音更响","能，声音更快","真空中缺少传声介质。",0],
+["把音箱音量调大，主要改变声音的什么特性？","响度","音调","音色","音量变大主要使声音的响度增大。",1],
+["闭着眼睛也能听出是队长还是教练在说话，主要靠什么？","音色","声速","响度","不同人的声带和发声结构有差异，音色不同。",1],
+["球场旁有一面高墙，喊话后0.4秒听到回声，声速取340 m/s。墙有多远？","68 m","136 m","85 m","声音往返路程为136米，单程距离为68米。",0],
+["利用超声波清洗眼镜，主要利用了声可以传递什么？","能量","颜色","温度单位","超声波的振动能帮助清除污垢。",2],
+["球场外安装隔音墙，属于在哪个环节控制噪声？","传播过程中","声源处","人耳处","隔音墙阻碍声音向外传播。",3],
+["比较两种材料的隔音效果，最合理的做法是什么？","保持音量和距离相同，只换材料","同时改变音量和材料","每次随机选择测量距离","控制其他条件相同，才能比较材料带来的差异。",4],
+["其他条件相同，哨声频率从1000 Hz升到2000 Hz，听起来怎样？","音调变高","响度一定加倍","声速一定加倍","频率越高，音调越高。",1]
+]},
+{
+name:"物态变化",icon:"❄️",color:"#a2b6ff",sub:"温度与六种物态变化",title:"冰火守门员",
+lessons:[
+["温度",["温度表示物体的冷热程度，常用单位是摄氏度（℃）。","常用液体温度计利用液体热胀冷缩的性质制成。","测量前看量程和分度值，玻璃泡浸没在被测液体中，不碰容器底和壁。待示数稳定，视线与液柱上表面相平。"],"标准大气压下：冰水混合物约0℃，沸水约100℃","普通实验室温度计通常要留在被测液体中读数。"],
+["熔化和凝固",["固态变液态叫熔化，需要吸热。液态变固态叫凝固，需要放热。","晶体有确定的熔点。晶体在熔化过程中持续吸热，温度保持不变。","非晶体通常没有固定熔点。同种晶体在相同压强下，熔点与凝固点相同。"],"固 → 液：熔化吸热\n液 → 固：凝固放热","0℃的冰吸热熔化时，温度不一定升高。"],
+["汽化和液化",["液态变气态叫汽化，包括蒸发和沸腾。气态变液态叫液化。","蒸发可在任何温度下于液面发生。提高温度、增大表面积、加快空气流动可加快蒸发。","沸腾时液体内部和表面同时发生剧烈汽化，在压强不变时持续吸热、温度不变。","降低温度或在适当条件下压缩体积，可以使气体液化。"],"液 → 气：汽化吸热\n气 → 液：液化放热","白气是小液滴。真正的水蒸气通常看不见。"],
+["升华和凝华",["固态直接变气态叫升华，吸热。如干冰变成二氧化碳气体。","气态直接变固态叫凝华，放热。如水蒸气形成霜。"],"固 → 气：升华吸热\n气 → 固：凝华放热","霜通常由水蒸气直接凝华形成，露是液化形成的。"],
+["实践 · 探索厨房中的物态变化",["锅盖上的水珠来自水蒸气遇冷液化。","冷饮瓶外的水珠通常来自周围空气中的水蒸气。","气压越高，水的沸点通常越高。可利用生活现象判断物态变化前后的状态。"],"先认初态和末态，再判断吸热或放热","观察厨房现象时注意远离高温蒸汽，由成人操作热源。"]
+],
+q:[
+["夏天比赛结束后，汗水蒸发让你感到凉快，原因是什么？","蒸发吸热","蒸发放热","凝固吸热","汗水蒸发需要从皮肤和周围环境吸收热量。",2],
+["冰镇运动饮料瓶外出现小水珠，发生了什么变化？","液化","熔化","升华","空气中的水蒸气遇到冷瓶壁，液化为小水滴。",4],
+["标准大气压下，纯冰正在熔化，继续吸热时温度怎样变化？","保持0℃","一定升高","一定降低","晶体熔化时吸热，温度保持不变。",1],
+["冬天清晨，草坪上覆盖一层白霜，属于什么现象？","凝华","凝固","液化","水蒸气直接变成固态小冰晶。",3],
+["舞台用的干冰直接变成气体，属于什么现象？","升华","汽化","凝华","固态直接变为气态叫升华。",3],
+["想快速晾干球衣，哪种方法最有效？","展开，放在温暖通风处","折叠放进密闭袋","放在潮湿的角落","增大表面积、提高温度、加快空气流动都能加快蒸发。",2],
+["用普通实验室温度计测水温时，应该怎样读数？","示数稳定后，玻璃泡仍浸在水中读数","取出来甩一甩再读","让玻璃泡紧贴杯底","离开被测液体后，示数可能发生变化。",0],
+["水在气压不变的条件下持续沸腾，继续加热会怎样？","吸热，温度保持不变","不再吸热","温度一定持续升高","沸腾需要持续吸热，气压不变时沸点保持不变。",2],
+["把饮用水冻成冰块，水会怎样？","凝固并放热","凝固并吸热","熔化并放热","液态变为固态是凝固，凝固过程放热。",1]
+]},
+{
+name:"光现象",icon:"🌈",color:"#ffbc61",sub:"光路、反射与折射",title:"光影魔术师",
+lessons:[
+["光的直线传播",["能够自行发光的物体叫光源。月亮反射太阳光，通常不属于光源。","光在同种均匀介质中沿直线传播。影子、日食、月食、小孔成像都与此有关。","小孔成像形成倒立的实像，像的形状与物体有关。"],"真空中光速 c≈3×10⁸ m/s","光可以在真空中传播，声音不可以。"],
+["光的反射",["过入射点且垂直于反射面的直线叫法线。入射角和反射角都相对于法线测量。","反射光线、入射光线与法线在同一平面，反射光线与入射光线分居法线两侧，反射角等于入射角。","镜面反射和漫反射都遵守反射定律。光路可逆。"],"反射角＝入射角\n光线与镜面的夹角＝90°－入射角","题目给的是光线与镜面的夹角时，先换成与法线的夹角。"],
+["平面镜成像",["平面镜成正立、等大的虚像，像和物关于镜面对称。","像距等于物距，像与物的连线垂直于镜面。虚像不能在光屏上呈现。","实验中用薄玻璃板便于确定像的位置，用相同的物体比较像的大小。"],"像距＝物距\n物像距离＝2×物距","人向镜子靠近时，像的实际大小不变。"],
+["光的折射",["光从一种介质斜射入另一种介质时，传播方向通常发生改变。","从空气斜射入水或玻璃，折射角通常小于入射角。反向传播时光路可逆。","垂直入射时传播方向不改变。水中的物体从岸上看通常显得较浅。"],"空气 → 水：向法线偏折\n水 → 空气：发生折射时远离法线","水中筷子看起来弯折，主要是折射现象。"],
+["光的色散",["白光通过三棱镜可以分解成红、橙、黄、绿、蓝、靛、紫等色光。","光的三原色是红、绿、蓝。","不透明物体的颜色与它反射的光有关，透明物体的颜色与它透过的光有关。红外线和紫外线属于不可见光。"],"红光＋绿光＋蓝光（适当比例）→ 白光","光的三原色与颜料混色的规律不同。"]
+],
+q:[
+["夜场比赛时，球员脚下出现影子，主要因为光怎样传播？","在同种均匀介质中沿直线传播","发生色散","发生折射","人体挡住沿直线传播的光，在背光处形成影子。",0],
+["入射光线与镜面夹角为30°，反射角是多少？","60°","30°","90°","入射角＝90°－30°＝60°，反射角等于入射角。",1],
+["你站在平面镜前2米处，你和镜中的像相距多远？","4米","2米","1米","像在镜后2米处，物像相距4米。",2],
+["你向平面镜走近1米，像的实际大小怎样变化？","保持不变","变大","变小","平面镜所成的像始终与物等大。",2],
+["游泳池看起来比实际浅，主要是什么光现象？","折射","色散","直线传播","水中物体反射的光从水进入空气后发生折射。",3],
+["雨后出现彩虹，与白光的哪种现象密切相关？","色散","小孔成像","只有直线传播","不同颜色的光在水滴中的偏折程度不同。",4],
+["球场粗糙的白墙发生漫反射，它遵守反射定律吗？","遵守","不遵守","只有夜晚遵守","每条光线都遵守反射定律，只是各处法线方向不同。",1],
+["下列哪一个通常属于光源？","正在发光的球场灯","月亮","白色足球","球场灯本身正在发光，月亮和足球主要反射其他光源的光。",0],
+["把空气中的光线斜射入水中，折射光线通常怎样偏折？","靠近法线","远离法线","一定沿水面传播","从空气斜射入水中时，折射角小于入射角。",3]
+]},
+{
+name:"透镜及其应用",icon:"🔍",color:"#d6a4ff",sub:"相机、眼镜与成像规律",title:"鹰眼观察员",
+lessons:[
+["透镜",["凸透镜中间厚、边缘薄，对光有会聚作用。凹透镜中间薄、边缘厚，对光有发散作用。","平行于主光轴的光通过凸透镜后会聚于焦点。光心到焦点的距离叫焦距。","通过薄透镜光心的光线，传播方向近似不变。"],"焦距用 f 表示，物距用 u 表示，像距用 v 表示","会聚指光线相对原方向向主光轴偏折，出射光不一定立即相交。"],
+["生活中的透镜",["照相机通常成倒立、缩小的实像。","投影仪的凸透镜通常成倒立、放大的实像。","放大镜在物距小于焦距时成正立、放大的虚像。"],"相机：缩小实像\n投影：放大实像\n放大镜：放大虚像","实像能用光屏承接，虚像不能用光屏承接。"],
+["凸透镜成像的规律",["探究时，使烛焰中心、透镜光心和光屏中心大致在同一高度。","物距大于焦距时，物体靠近透镜，实像远离透镜并变大。","一倍焦距分虚实，二倍焦距分实像大小。"],"u＞2f → 倒立缩小实像\nu＝2f → 倒立等大实像\nf＜u＜2f → 倒立放大实像\nu＝f → 出射光平行，无有限距离的像\nu＜f → 正立放大虚像","焦点以内成虚像，不能在光屏上找到它。"],
+["眼睛和眼镜",["眼睛的晶状体和角膜等共同作用，使物体在视网膜上形成倒立、缩小的实像。","近视眼看远处物体时，像在视网膜前，用凹透镜矫正。","远视眼看近处物体时，像趋于成在视网膜后，用凸透镜矫正。"],"近视 → 像靠前 → 凹透镜\n远视 → 像靠后 → 凸透镜","近视眼镜具有发散作用，远视眼镜具有会聚作用。"],
+["实践 · 制作望远镜",["简易开普勒式望远镜可用两片凸透镜组成。","物镜焦距较长，使远处物体成倒立、缩小的实像。目镜焦距较短，起放大镜作用。","调节两镜距离，直到能清晰看见远处目标。"],"远处目标且眼睛放松观察时，镜间距约为两镜焦距之和","绝对不要用望远镜直接观察太阳。"]
+],
+q:[
+["负责比赛直播的照相机，通常形成什么像？","倒立、缩小的实像","正立、放大的虚像","正立、等大的实像","远处球员位于镜头两倍焦距以外，形成倒立、缩小的实像。",1],
+["凸透镜焦距为10 cm，物体离透镜30 cm，成什么像？","倒立、缩小的实像","正立、放大的虚像","倒立、放大的实像","30 cm大于2f＝20 cm，因此成缩小实像。",2],
+["凸透镜焦距为10 cm，物距15 cm，成什么像？","倒立、放大的实像","倒立、缩小的实像","正立、等大的虚像","物距位于一倍与二倍焦距之间，成放大实像。",2],
+["凸透镜焦距为10 cm，用它观察距离5 cm的队徽，会看到什么？","正立、放大的虚像","倒立、缩小的实像","倒立、等大的实像","物距小于焦距，凸透镜起放大镜作用。",2],
+["近视球员通常应该配戴哪种透镜矫正视力？","凹透镜","凸透镜","平面镜","凹透镜使光线适当发散，使远处物体的像移到视网膜上。",3],
+["哪种透镜对光有会聚作用？","凸透镜","凹透镜","平面玻璃板","凸透镜通常中间厚、边缘薄，对光有会聚作用。",0],
+["简易开普勒式望远镜中，哪一个镜头通常焦距更长？","物镜","目镜","两者一定相等","物镜焦距较长，目镜焦距较短，目镜用于放大观察物镜形成的像。",4],
+["凸透镜焦距为8 cm，物体在16 cm处，像的大小如何？","与物体等大","比物体大","比物体小","物距等于二倍焦距，形成倒立、等大的实像。",2],
+["投影仪成清晰实像时，物体通常位于哪里？","一倍与二倍焦距之间","一倍焦距以内","二倍焦距以外","投影仪需要形成放大的实像。",1]
+]},
+{
+name:"质量与密度",icon:"⚖️",color:"#ff8a9c",sub:"天平、体积与密度计算",title:"装备工程师",
+lessons:[
+["质量",["质量是物体所含物质的多少，基本单位是千克（kg）。同一物体的质量通常不随形状、状态和位置改变。","托盘天平放在水平桌面上，游码归零，调节平衡螺母使横梁平衡。","称量时左物右码，用镊子加减砝码，最后移动游码。"],"1 t＝1000 kg　1 kg＝1000 g\n1 g＝1000 mg\n物体质量＝砝码总质量＋游码示数","称量时不能再用平衡螺母调节横梁平衡。"],
+["密度",["某种物质组成的物体，其质量与体积之比叫这种物质的密度。","在温度、状态等条件相同时，同种均匀物质的质量与体积成正比。","质量—体积图像中，纵轴为质量、横轴为体积时，斜率表示密度。"],"ρ＝m/V　m＝ρV　V＝m/ρ\n1 g/cm³＝1000 kg/m³\n水的密度约为1.0×10³ kg/m³","把均匀实心物体切成两半，质量和体积各减半，密度不变。"],
+["测量液体和固体的密度",["量筒放平，读水等液体的体积时，视线与凹液面最低处相平。","测不溶于水、不吸水且能沉入水中的固体，先称质量，再用排水法测体积。","测液体可先称烧杯和液体的总质量，倒一部分到量筒，再称烧杯和剩余液体的质量。"],"固体体积 V＝V₂－V₁\n倒出液体质量 m＝m₁－m₂\n1 mL＝1 cm³　1 L＝1000 mL","排水法测体积时，物体要完全浸没，避免附着气泡。"],
+["密度的应用",["可利用密度初步鉴别物质，判断物体是否空心，计算不易直接测量的质量或体积。","温度改变可能使体积发生变化，从而影响密度。","水在4℃附近密度最大。水结冰后质量不变，体积增大，密度减小。"],"实心材料体积＝质量÷材料密度\n空心部分体积＝外部总体积－实心材料体积","密度相同的物质不一定是同一种物质。"]
+],
+q:[
+["一个足球质量为450 g，合多少千克？","0.45 kg","4.5 kg","45 kg","1 kg＝1000 g，因此450 g＝0.45 kg。",0],
+["一块护腿板材料质量为120 g，体积为60 cm³，密度是多少？","2 g/cm³","0.5 g/cm³","7200 g/cm³","ρ＝m/V＝120÷60＝2 g/cm³。",1],
+["把一块均匀实心橡胶切成相等的两半，每一半的密度怎样变化？","保持不变","减半","变为两倍","质量和体积同时减半，比值不变。",1],
+["量筒水面原来是40 mL，石块完全浸没后是65 mL，石块体积是多少？","25 cm³","65 cm³","105 cm³","排水法测体积，V＝65－40＝25 cm³。",2],
+["烧杯和饮料总质量为180 g，倒出50 mL后剩余总质量为125 g。饮料密度是多少？","1.1 g/cm³","2.5 g/cm³","3.6 g/cm³","倒出饮料质量55 g，密度＝55÷50＝1.1 g/cm³。",2],
+["天平右盘砝码共50 g，游码示数为2.4 g，左盘物体质量是多少？","52.4 g","47.6 g","50 g","正常左物右码时，质量等于砝码总质量加游码示数。",0],
+["水结成冰后，在没有物质损失的情况下会怎样？","质量不变，体积增大","质量增大，体积不变","质量和体积都减小","水结冰后密度变小，相同质量占据的体积变大。",3],
+["某材料密度为2.7 g/cm³，换算成国际单位是多少？","2700 kg/m³","27 kg/m³","0.0027 kg/m³","1 g/cm³＝1000 kg/m³。",1],
+["一个金属球质量为78 g，金属密度为7.8 g/cm³，球的外部体积为15 cm³。空心部分体积多少？","5 cm³","10 cm³","15 cm³","金属本身体积＝78÷7.8＝10 cm³，空心部分为15－10＝5 cm³。",3]
+]}
+];
+const ALL=chapters.flatMap((c,i)=>c.q.map((q,j)=>i+"-"+j));
+const $=id=>document.getElementById(id);
+const main=$("main");
+const key="physics_football_2024_v3";
+let S={done:[],wrong:[],goals:0,attempts:0,correct:0,best:0,shots:0,cup:false};
+let saved=true;
+try{let data=JSON.parse(localStorage.getItem(key));if(data)S={...S,...data}}catch(e){saved=false}
+let page="home",book=0,game=null,anim=0,timer=0,shotToken=0;
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){saved=false}updateLevel()}
+function updateLevel(){$("level").textContent="⭐ Lv."+Math.min(10,1+Math.floor(S.done.length/6))+" · "+S.done.length*10+" XP"}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getQ(id){let [i,j]=id.split("-").map(Number);return chapters[i].q[j]}
+function ci(id){return +id.split("-")[0]}
+function count(i){return S.done.filter(id=>ci(id)===i).length}
+function mastered(i){return count(i)===chapters[i].q.length&&!S.wrong.some(id=>ci(id)===i)}
+function stop(){cancelAnimationFrame(anim);clearTimeout(timer);shotToken++}
+function drawNav(){
+$("nav").innerHTML=[["home","⚽ 主场"],["book","📖 知识库"],["wrong","🎯 错题 "+S.wrong.length],["honor","🏆 荣誉"]].map(([k,v])=>`<button class="${page===k?"active":""}" onclick="show('${k}')">${v}</button>`).join("")
+}
+function show(p){
+stop();page=p;game=null;drawNav();updateLevel();
+if(p==="home")home();
+if(p==="book")knowledge();
+if(p==="wrong")wrongPage();
+if(p==="honor")honor();
+window.scrollTo(0,0)
+}
+function stats(){return `<div class="stats">
+<div class="stat"><span>已攻克</span><b>${S.done.length}<small> / ${ALL.length}</small></b></div>
+<div class="stat"><span>进球数</span><b style="color:#c4fc53">${S.goals} ⚽</b></div>
+<div class="stat"><span>最高连对</span><b>${S.best} 🔥</b></div>
+<div class="stat"><span>答题正确率</span><b>${S.attempts?Math.round(S.correct/S.attempts*100)+"%":"—"}</b></div>
+</div>`}
+function heroArt(){return `<svg class="heroArt" viewBox="0 0 440 280" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="glow"><stop stop-color="#c4fc53" stop-opacity=".35"/><stop offset="1" stop-color="#c4fc53" stop-opacity="0"/></radialGradient><linearGradient id="jersey" x2="1" y2="1"><stop stop-color="#dafe6e"/><stop offset="1" stop-color="#75c942"/></linearGradient></defs>
+<circle cx="245" cy="125" r="176" fill="url(#glow)"/>
+<g stroke="#a6e8ba" fill="none" opacity=".24" stroke-width="2" transform="rotate(-17 240 130)">
+<rect x="90" y="-18" width="315" height="350" rx="4"/>
+<path d="M90 141H405 M145 -18V56H350V-18 M184 -18V15H311V-18"/>
+<circle cx="247" cy="141" r="61"/><circle cx="247" cy="141" r="3" fill="white"/>
+</g>
+<g opacity=".55" stroke="#d9ff7f" stroke-linecap="round"><path d="M134 85L241 51M125 100L182 81M260 236L395 191M305 231L390 203" stroke-width="4"/><path d="M145 181L195 165M260 28L339 2" stroke-width="2"/></g>
+<ellipse cx="259" cy="254" rx="105" ry="10" fill="#001a18" opacity=".45"/>
+<g transform="translate(20 -2) rotate(9 225 150)">
+<path d="M206 144L186 188L154 218L143 245L162 250L180 225L222 202L245 155Z" fill="#e29866"/>
+<path d="M230 147L264 180L304 169L341 144L353 161L310 201L262 211L214 183Z" fill="#f4b47e"/>
+<path d="M150 219L179 229L160 253L137 247Z M313 165L340 143L355 162L330 184Z" fill="#e4f4f6"/>
+<path d="M144 239L161 247L161 257L122 256Q110 250 128 246Z M338 145L347 132L361 139L361 166L350 166Z" fill="#fc8758"/>
+<path d="M188 135L237 133L268 170L240 192L218 173L203 198L172 182Z" fill="#123250"/>
+<path d="M199 84L166 90L124 68L113 81L159 114L193 109Z" fill="#efaa78"/>
+<path d="M240 82L263 95L287 126L298 119L275 76L248 64Z" fill="#f6ba84"/>
+<path d="M202 68L228 61L250 68L267 86L249 101L242 94L243 148Q213 163 184 143L190 107L175 114L159 91Z" fill="url(#jersey)"/>
+<path d="M206 56L225 53L231 70Q217 82 207 70Z" fill="#e99e6a"/>
+<ellipse cx="214" cy="42" rx="21" ry="25" fill="#f6b47d"/>
+<path d="M192 43Q181 17 208 12Q236 7 241 31L226 27L220 39L211 31L199 46Z" fill="#102a33"/>
+<path d="M196 80L190 139M242 76L238 139" stroke="#72b743" stroke-width="3"/>
+<text x="215" y="127" font-family="Arial" font-size="43" font-weight="900" text-anchor="middle" fill="#123a30">4</text>
+</g>
+<g transform="translate(381 110) rotate(16)"><circle r="31" fill="#f3fff9" stroke="#102b36" stroke-width="2"/>
+<path d="M0 -12L12 -3L7 11L-8 10L-13 -4Z M-9 -29L8 -29L12 -23L0 -19L-12 -23Z M27 -15L31 1L25 8L19 -5Z M20 22L5 31L-1 24L11 18Z M-27 15L-17 25L-12 18L-20 7Z M-30 -6L-24 -20L-16 -17L-19 -5Z" fill="#102b36"/>
+<path d="M0 -12V-20M12 -3L22 -6M7 11L12 20M-8 10L-14 19M-13 -4L-20 -8" stroke="#102b36" stroke-width="2" fill="none"/></g>
+</svg>`}
+function home(){
+let next=chapters.findIndex((c,i)=>!mastered(i));
+main.innerHTML=`<section class="hero">${heroArt()}<div class="heroText">
+<div class="kicker">PHYSICS CUP　/　01 赛季</div>
+<h1>少年后卫，<br>登上冠军之巅！</h1>
+<p>用物理解锁射门机会。闯过六大赛区，赢下属于你的世界杯。</p>
+<button class="primary" onclick="${next<0?"finalGame()":`start(${next})`}">${S.done.length?"继续征战":"开始第一场比赛"}　→</button>
+</div></section>
+${stats()}
+<div class="row"><h2>六大赛区</h2><span class="muted">自由选关 · 每场约5分钟</span></div>
+<div class="grid">${chapters.map((c,i)=>{
+let n=count(i),t=c.q.length;
+return `<button class="chapter" style="--accent:${c.color}" onclick="start(${i})">
+<div class="row"><div class="icon">${c.icon}</div><div class="number">0${i+1}</div></div>
+<h3>${c.name}</h3><p>${c.sub}</p>
+<div class="row"><span class="muted">${n} / ${t} 题</span><span class="star">${mastered(i)?"★★★":n>=t*.6?"★★☆":n?"★☆☆":"☆☆☆"}</span></div>
+<div class="bar"><i style="width:${100*n/t}%"></i></div>
+<div class="row"><span style="color:${c.color};font-size:13px">${mastered(i)?"已通关 · 再挑战":n?"继续挑战":"进入赛区"}</span><span>→</span></div></button>`}).join("")}</div>
+<div class="panel" style="margin-top:16px;background:linear-gradient(115deg,#322e21,#14293b);border-color:#655736">
+<div class="row"><div><div class="kicker" style="color:#ffce69">FINAL · 终极决赛</div><h3>🏆 物理世界杯决赛</h3><p class="muted">每章随机抽取2题，答对10题夺冠。</p></div><button class="primary" onclick="finalGame()">挑战</button></div></div>
+<div class="note">💡 每道新题首次答对获得10 XP，并解锁一次点球。观察门将移动，选择空当射门。答错会自动进入错题本，订正后即可移除。</div>
+<div class="note">${saved?"进度会尝试保存在当前浏览器中。":"当前预览环境未开放本地存储，进度在本次打开期间有效。"}</div>`
+}
+function knowledge(){
+main.innerHTML=`<div class="row"><h2 style="margin:5px 0">📖 全册知识库</h2><button class="secondary" onclick="book=6;knowledge();setTimeout(()=>window.print(),200)">打印全册</button></div>
+<p class="muted">6章 · 28节 · 核心公式、实验方法与易错点</p>
+<div class="tabs">${[...chapters.map(c=>c.name),"全册"].map((n,i)=>`<button class="${book===i?"sel":""}" onclick="book=${i};knowledge()">${n}</button>`).join("")}</div>
+${chapters.map((c,i)=>book===i||book===6?`<div class="row"><h2>${c.icon} 第${"一二三四五六"[i]}章　${c.name}</h2><button class="secondary" onclick="start(${i})">练习 →</button></div>
+${c.lessons.map((l,j)=>`<section class="lesson"><h3><span style="color:${c.color}">${i+1}.${j+1}</span>　${l[0]}</h3>
+<ul>${l[1].map(x=>`<li>${x}</li>`).join("")}</ul><div class="formula">${l[2]}</div>
+${i===4&&j===2?lensTable():""}
+<div class="trap">⚠ 易错提醒　${l[3]}</div></section>`).join("")}`:"").join("")}
+<div class="panel"><h3>🔬 物理实验通用方法</h3><p>提出问题 → 猜想与假设 → 设计实验 → 收集数据 → 分析论证 → 评估与交流。</p><p>研究多个因素时，每次只改变一个因素。记录数据要写清单位，分析图像时先看横纵坐标和单位。</p></div>`
+}
+function lensTable(){return `<table><tr><th>物距</th><th>像距</th><th>像的性质</th><th>应用</th></tr>
+<tr><td>u＞2f</td><td>f＜v＜2f</td><td>倒立缩小实像</td><td>相机</td></tr>
+<tr><td>u＝2f</td><td>v＝2f</td><td>倒立等大实像</td><td>测焦距</td></tr>
+<tr><td>f＜u＜2f</td><td>v＞2f</td><td>倒立放大实像</td><td>投影</td></tr>
+<tr><td>u＝f</td><td>无有限像距</td><td>平行光出射</td><td>—</td></tr>
+<tr><td>u＜f</td><td>物像同侧</td><td>正立放大虚像</td><td>放大镜</td></tr></table>`}
+function start(i){
+let ids=ALL.filter(id=>ci(id)===i);
+let rest=ids.filter(id=>!S.done.includes(id)||S.wrong.includes(id));
+begin(shuffle(rest.length?rest:ids),chapters[i].name,i)
+}
+function begin(ids,title,mode){
+stop();page="game";drawNav();
+game={ids,title,mode,pos:0,right:0,goals:0,streak:0,miss:[],answered:false};
+question()
+}
+function finalGame(){begin(shuffle(chapters.flatMap((c,i)=>shuffle(ALL.filter(id=>ci(id)===i)).slice(0,2))),"世界杯决赛","final")}
+function qhead(){
+let g=game;
+return `<div class="row"><button class="link" onclick="show('home')">← 主场</button><b>${g.title}</b><span class="pill">⚽ ${g.goals}　🔥 ${g.streak}</span></div>
+<div class="bar"><i style="width:${100*(g.pos+(g.answered?1:0))/g.ids.length}%"></i></div>
+<div class="row"><span class="muted">第 ${g.pos+1} / ${g.ids.length} 题</span><span class="good">答对 ${g.right} 题</span></div>`
+}
+function question(){
+if(!game)return;
+if(game.pos>=game.ids.length){finish();return}
+game.answered=false;
+let id=game.ids[game.pos],q=getQ(id),c=chapters[ci(id)];
+game.options=shuffle([1,2,3]);
+main.innerHTML=`<div class="quiz">${qhead()}
+<div class="panel" style="margin-top:16px">
+<div class="row"><span class="tag">${c.icon} ${c.lessons[q[5]][0]}</span><span class="muted">战术判断</span></div>
+<div class="question">${q[0]}</div>
+${game.options.map((k,i)=>`<button id="opt${k}" class="option" onclick="answer(${k})"><span class="letter">${"ABC"[i]}</span><span>${q[k]}</span></button>`).join("")}
+<div id="feed"></div>
+</div>
+<details style="margin-top:8px"><summary>💡 需要教练提示？</summary><div class="formula">${c.lessons[q[5]][2]}</div><p>${c.lessons[q[5]][1][0]}</p></details>
+</div>`;
+window.scrollTo(0,0)
+}
+function answer(k){
+let g=game;if(!g||g.answered)return;
+g.answered=true;let id=g.ids[g.pos],q=getQ(id),ok=k===1,fresh=!S.done.includes(id);
+S.attempts++;
+for(let k of [1,2,3])$("opt"+k).disabled=true;
+$("opt1").classList.add("right");
+if(!ok)$("opt"+k).classList.add("wrong");
+if(ok){
+g.right++;g.streak++;S.correct++;S.best=Math.max(S.best,g.streak);
+if(fresh)S.done.push(id);
+S.wrong=S.wrong.filter(x=>x!==id)
+}else{
+g.streak=0;g.miss.push(id);if(!S.wrong.includes(id))S.wrong.push(id)
+}
+save();drawNav();
+$("feed").innerHTML=`<div class="feedback"><b class="${ok?"good":"bad"}">${ok?"漂亮！判断正确 "+(fresh?"＋10 XP":""):"这球需要复盘"}</b>
+<p>${ok?"":"正确答案是 <b>"+q[1]+"</b>。<br>"}${q[4]}</p>
+${!ok?`<div class="formula">${chapters[ci(id)].lessons[q[5]][2]}</div><small>已加入错题本，随时可以重新挑战。</small>`:""}
+<div class="actions">${ok?`<button class="primary" onclick="shoot()">⚽ 我要射门</button><button class="secondary" onclick="next()">跳过射门</button>`:`<button class="primary" onclick="next()">明白了，继续 →</button>`}</div></div>`;
+$("feed").scrollIntoView({block:"nearest",behavior:"smooth"})
+}
+function next(){stop();if(!game)return;game.pos++;question()}
+function shoot(){
+if(!game||!game.answered)return;
+stop();let token=shotToken;
+main.innerHTML=`<div class="quiz">${qhead()}<h2 class="center">点球时刻！</h2>
+<p class="center muted">观察守门员，点击球门里的三个目标之一。</p>
+<div class="pitch" id="pitch">
+<svg viewBox="0 0 620 335">
+<defs>
+<pattern id="crowd" width="29" height="24" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="4" fill="#72a7b9"/><circle cx="22" cy="17" r="5" fill="#e7c16b"/><circle cx="23" cy="3" r="3" fill="#dbeef9"/><circle cx="8" cy="22" r="3" fill="#9dc981"/></pattern>
+<pattern id="net" width="15" height="14" patternUnits="userSpaceOnUse"><path d="M0 0H15V14" stroke="#e6f6ff" stroke-width="1" opacity=".42" fill="none"/></pattern>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#208460"/><stop offset="1" stop-color="#0a5139"/></linearGradient>
+</defs>
+<rect width="620" height="335" fill="#163348"/>
+<rect width="620" height="110" fill="url(#crowd)" opacity=".68"/>
+<path d="M0 40H620M0 88H620" stroke="#0c253b" stroke-width="10"/>
+<rect y="108" width="620" height="227" fill="url(#grass)"/>
+<path d="M0 126H620M0 176H620M0 246H620M0 328H620" stroke="#60ab73" stroke-width="23" opacity=".2"/>
+<path d="M86 175H534L620 295H0Z" stroke="#dbf5df" stroke-width="3" opacity=".8" fill="none"/>
+<path d="M150 75L116 176H504L470 75Z" fill="#143e39" opacity=".65"/>
+<rect x="114" y="55" width="392" height="121" fill="url(#net)"/>
+<path d="M114 176V55H506V176" stroke="#edfaff" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M114 176H506" stroke="#edfff9" stroke-width="3"/>
+<ellipse cx="310" cy="282" rx="9" ry="4" fill="white"/>
+</svg>
+<div id="keeper"><svg viewBox="0 0 80 105"><ellipse cx="40" cy="100" rx="32" ry="4" fill="#03281f" opacity=".6"/><path d="M32 61L21 83L15 99M48 61L59 83L65 99" fill="none" stroke="#1a2d48" stroke-width="12" stroke-linecap="round"/><path d="M27 33L14 45L5 28M53 33L66 45L75 28" stroke="#ff9b44" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="5" cy="26" r="5" fill="white"/><circle cx="75" cy="26" r="5" fill="white"/><rect x="24" y="25" width="32" height="43" rx="9" fill="#ff8a38"/><circle cx="40" cy="16" r="13" fill="#f3b47d"/><path d="M27 14Q28 -1 40 1Q55 1 53 14Q41 7 27 14" fill="#273046"/><text x="40" y="55" font-size="24" text-anchor="middle" font-weight="900" fill="#16283a">1</text></svg></div>
+${[27,50,73].map((x,i)=>`<button class="target" style="left:${x}%;top:33%" aria-label="${["左","中","右"][i]}侧射门" onclick="kick(${x})">${["↖","↑","↗"][i]}</button>`).join("")}
+<div id="ball">⚽</div><div id="result"></div>
+</div><div id="shotFeed" class="center"><p>等他移开，再果断出脚！</p><button class="link" onclick="next()">跳过本次射门</button></div></div>`;
+game.kicked=false;
+let startTime=performance.now();
+function move(t){
+if(token!==shotToken||!game||game.kicked)return;
+game.kx=50+22*Math.sin((t-startTime)/600);
+$("keeper").style.left=game.kx+"%";
+anim=requestAnimationFrame(move)
+}
+move(startTime);window.scrollTo(0,0)
+}
+function kick(x){
+if(!game||game.kicked)return;
+game.kicked=true;cancelAnimationFrame(anim);
+document.querySelectorAll(".target").forEach(b=>b.style.display="none");
+let goal=Math.abs(game.kx-x)>12;
+let ball=$("ball");ball.style.transition="left .48s ease-out,top .48s ease-out,transform .48s ease-out";
+ball.style.left=x+"%";ball.style.top="33%";ball.style.transform="translate(-50%,-50%) scale(.48) rotate(480deg)";
+$("keeper").style.transition="transform .36s,left .36s";
+$("keeper").style.left=(goal?game.kx+(x>game.kx?5:-5):x)+"%";
+$("keeper").style.transform=`translate(-50%,-60%) rotate(${x>game.kx?38:-38}deg)`;
+S.shots++;if(goal){S.goals++;game.goals++}save();
+$("shotFeed").innerHTML="";
+timer=setTimeout(()=>{
+$("result").textContent=goal?"GOOOAL! ⚽":"被扑出了！";
+$("result").style.color=goal?"#d5ff77":"#ffe1bb";
+$("shotFeed").innerHTML=`<p>${goal?"漂亮的射门！本场已攻入 "+game.goals+" 球。":"没关系，物理题的得分已经保留。"}</p><button class="primary" onclick="next()">${game.pos===game.ids.length-1?"查看比赛结果":"下一回合 →"}</button>`
+},530)
+}
+function finish(){
+let g=game,final=g.mode==="final",win=final?g.right>=10:g.right===g.ids.length;
+if(final&&win){S.cup=true;save()}
+let ratio=Math.round(100*g.right/g.ids.length);
+main.innerHTML=`<div class="quiz"><div class="panel center">
+<div class="big">${win?"🏆":ratio>=60?"🥈":"💪"}</div>
+<div class="kicker">${g.title} · 比赛结束</div>
+<h2>${final?(win?"你是物理世界杯冠军！":"继续训练，向冠军冲刺！"):win?"全对！完美表现！":"比赛完成，看看复盘吧"}</h2>
+<div class="star" style="font-size:32px">${win?"★★★":ratio>=60?"★★☆":"★☆☆"}</div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><span>答对</span><b>${g.right}/${g.ids.length}</b></div>
+<div class="stat"><span>正确率</span><b>${ratio}%</b></div>
+<div class="stat"><span>进球</span><b>${g.goals}</b></div>
+</div>
+<p>${g.miss.length?"这场比赛还有 "+g.miss.length+" 个知识点值得再练一次。":"今天的知识点全部拿下，继续保持！"}</p>
+<div class="actions">${g.miss.length?`<button class="primary" onclick="retryMiss()">重新挑战错题</button>`:typeof g.mode==="number"&&g.mode<5?`<button class="primary" onclick="start(${g.mode+1})">下一赛区 →</button>`:`<button class="primary" onclick="finalGame()">挑战决赛</button>`}
+<button class="secondary" onclick="show('home')">返回主场</button></div></div>
+${g.miss.length?`<h2>📋 教练复盘</h2>${review(g.miss)}`:""}</div>`;
+window.scrollTo(0,0)
+}
+function retryMiss(){let a=[...game.miss];begin(shuffle(a),"赛后补练","review")}
+function review(ids){return ids.map(id=>{
+let q=getQ(id),c=chapters[ci(id)];
+return `<div class="lesson"><span class="tag">${c.name} · ${c.lessons[q[5]][0]}</span><h3 style="margin-top:12px">${q[0]}</h3><details><summary>查看正确答案与解析</summary><p class="good">${q[1]}</p><p>${q[4]}</p><div class="formula">${c.lessons[q[5]][2]}</div></details></div>`}).join("")}
+function wrongPage(){
+main.innerHTML=`<h2>🎯 我的错题本</h2>${S.wrong.length?`<div class="panel"><div class="row"><div><b>待攻克 ${S.wrong.length} 题</b><p class="muted">再次答对后自动移出错题本。</p></div><button class="primary" onclick="begin(shuffle(S.wrong),'错题特训','review')">开始特训</button></div></div>${review(S.wrong)}`:`<div class="panel center"><div class="big">🛡️</div><h3>目前没有待订正的错题</h3><p class="muted">每一次失误都是发现薄弱点的机会。</p><div class="actions"><button class="primary" onclick="show('home')">去比赛</button></div></div>`}`
+}
+function honor(){
+let badges=chapters.map((c,i)=>[c.icon,c.title,c.name+"全部攻克",mastered(i)]);
+badges.push(["🔥","连胜高手","单场连续答对5题",S.best>=5],["⚽","金靴射手","累计打进10球",S.goals>=10],["🏆","世界杯冠军","决赛答对至少10题",S.cup]);
+main.innerHTML=`<h2>🏆 我的荣誉室</h2>${stats()}
+<div class="panel"><div class="row"><b>总经验 ${S.done.length*10} XP</b><span class="star">${badges.filter(b=>b[3]).length} / 9 枚勋章</span></div><div class="bar"><i style="width:${100*S.done.length/ALL.length}%"></i></div><small>全册学习进度 ${Math.round(S.done.length/ALL.length*100)}%　·　射门命中率 ${S.shots?Math.round(S.goals/S.shots*100)+"%":"—"}</small></div>
+<h2>赛季勋章</h2><div class="badges">${badges.map(b=>`<div class="badge ${b[3]?"":"locked"}"><div>${b[0]}</div><b>${b[1]}</b><small>${b[3]?"✓ 已获得":b[2]}</small></div>`).join("")}</div>
+<h2>学习报告</h2><div class="panel">${chapters.map((c,i)=>`<div style="margin-bottom:16px;--accent:${c.color}"><div class="row"><b>${c.icon} ${c.name}</b><small>${count(i)}/${c.q.length} 已答对 · ${S.wrong.filter(id=>ci(id)===i).length} 待订正</small></div><div class="bar"><i style="width:${100*count(i)/c.q.length}%"></i></div></div>`).join("")}
+<p class="note">建议每天用10～15分钟完成一个赛区。先看知识库，再做挑战，第二天优先复习错题。六章练习完成后参加决赛。</p>
+</div><div class="center" style="margin-top:24px"><button class="link" onclick="resetProgress()">重置本赛季进度</button></div>`
+}
+function resetProgress(){
+if(!confirm("确定清空全部学习进度、错题和勋章吗？此操作无法撤销。"))return;
+S={done:[],wrong:[],goals:0,attempts:0,correct:0,best:0,shots:0,cup:false};save();show("home")
+}
+show("home");
+</script>
 </body>
 </html>
